@@ -3,6 +3,29 @@
   'use strict';
   const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const link=id=>`technology.html?id=${encodeURIComponent(id)}`;
+  const designConnections = {
+    'spring-boot': ['architecture-patterns', 'ecommerce-checkout'],
+    'spring-cloud-gateway': ['load-balancing', 'rate-limiter'],
+    'spring-security': ['security-identity', 'search-service'],
+    'apache-camel': ['asynchronous-workflows', 'notification-platform'],
+    'conductor': ['asynchronous-workflows', 'ecommerce-checkout'],
+    'apache-kafka': ['messaging-queues-streams', 'analytics-pipeline'],
+    'microservices': ['architecture-patterns', 'ecommerce-checkout'],
+    'rest': ['networking-api-protocols', 'url-shortener'],
+    'oracle-database': ['transactions-isolation', 'payment-ledger'],
+    'mysql': ['indexes-query-plans', 'ticket-booking'],
+    'sql-server': ['transactions-isolation', 'ticket-booking'],
+    'mongodb': ['databases-modeling', 'partitioning-sharding'],
+    'performance-engineering': ['caching', 'distributed-cache'],
+    'batch-processing': ['data-analytics-stream-processing', 'analytics-pipeline'],
+    'prometheus': ['observability-slos', 'log-metrics-platform'],
+    'grafana': ['observability-slos', 'log-metrics-platform'],
+    'opentelemetry': ['observability-slos', 'log-metrics-platform'],
+    'rag': ['search-indexes', 'rag-knowledge-service'],
+    'advanced-rag': ['search-service', 'rag-knowledge-service'],
+    'semantic-search': ['search-indexes', 'search-service'],
+    'vector-databases': ['search-indexes', 'rag-knowledge-service']
+  };
   const progressKey='kuldeep-study-completed-v1';
   function completed(){try{return new Set(JSON.parse(localStorage.getItem(progressKey)||'[]'));}catch{return new Set();}}
   function wrap(value,max=24){
@@ -85,32 +108,62 @@
     }
     return svgFrame(id,d.title,d.caption,w,h,body,variant);
   }
-  function figure(t,key,diagram){
-    const d=diagram||t.lesson.diagrams[key];
-    return `<figure class="study-figure" data-study-diagram="${E(key)}"><div class="study-figure-heading"><h3>${E(d.title)}</h3><button class="study-image-download" type="button" aria-label="Download ${E(d.title)} as an SVG image">Save image (SVG) ↓</button></div>${diagramSVG(t,key,d)}${diagramSVG(t,key,d,true)}<figcaption>${E(d.caption)}</figcaption></figure>`;
+  function diagramDescription(topic, key, diagram) {
+    const { nodes, layout } = diagram;
+    if (key === 'comparison') {
+      return `<dl>${topic.lesson.comparison.rows.slice(0, 2).map(row => `<dt>${E(row.aspect)}</dt><dd>${E(topic.name)} — ${E(row.thisTopic)}</dd><dd>${E(topic.lesson.comparison.alternative)} — ${E(row.alternative)}</dd>`).join('')}</dl>`;
+    }
+    if (key === 'tradeoffs') {
+      return `<p>Advantages</p>${ul(topic.lesson.pros.slice(0, 2))}<p>Trade-offs</p>${ul(topic.lesson.cons.slice(0, 2))}`;
+    }
+    if (layout === 'choice') {
+      return `<p>${nodes.slice(0, -2).map(E).join(' → ')}</p><p>Possible outcomes</p>${ul(nodes.slice(-2))}`;
+    }
+    if (layout === 'merge') {
+      return `<p>Inputs</p>${ul(nodes.slice(0, -2))}<p>${E(nodes.at(-2))} → ${E(nodes.at(-1))}</p>`;
+    }
+    const isMap = layout === 'map' || (['useCases', 'advanced', 'pitfalls'].includes(key) && layout !== 'flow');
+    if (isMap) return `<p>${E(topic.name)} branches into these topics or considerations.</p>${ul(nodes)}`;
+    return `<ol>${nodes.map(node => `<li>${E(node)}</li>`).join('')}</ol>`;
+  }
+  function figure(t, key, diagram) {
+    const d = diagram || t.lesson.diagrams[key];
+    const description = diagramDescription(t, key, d);
+    return `<figure class="study-figure" data-study-diagram="${E(key)}"><div class="study-figure-heading"><h3>${E(d.title)}</h3><button class="study-image-download" type="button" aria-label="Download ${E(d.title)} as an SVG image">Save image (SVG) ↓</button></div>${diagramSVG(t,key,d)}${diagramSVG(t,key,d,true)}<figcaption>${E(d.caption)}</figcaption>${description ? `<details class="study-diagram-description"><summary>Read diagram as text</summary>${description}</details>` : ''}</figure>`;
   }
   const paragraphs=xs=>xs.map(x=>`<p>${E(x)}</p>`).join('');
   const ul=xs=>`<ul>${xs.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`;
   function steps(xs){return `<ol class="study-steps">${xs.map((x,i)=>`<li><span>${i+1}</span><div>${typeof x==='string'?`<p>${E(x)}</p>`:`<h3>${E(x.title)}</h3><p>${E(x.detail)}</p>`}</div></li>`).join('')}</ol>`;}
   function section(id,number,title,content){return `<section class="study-section" id="${id}"><div class="eyebrow">${number} / Study notes</div><h2>${title}</h2>${content}</section>`;}
+  function lessonConnections(topic, lesson, catalog) {
+    const prerequisites = catalog.filter(entry => lesson.prerequisites.includes(entry.id));
+    const followups = catalog.filter(entry => window.STUDY_DATA.lessons[entry.id].prerequisites.includes(topic.id));
+    const cell = (heading, items, empty) => `<div class="study-connection-cell"><h4>${heading}</h4>${items.length ? `<ul>${items.map(item => `<li><a href="${link(item.id)}">${E(item.name)} ↗</a></li>`).join('')}</ul>` : `<p>${empty}</p>`}</div>`;
+    return `<div class="study-prerequisites"><h3>Where this topic fits</h3><div class="study-connections">${cell('Helpful background', prerequisites, 'Start with the definition and example.') }<div class="study-connection-cell study-connection-current"><h4>Current lesson</h4><p>${E(topic.name)}</p></div>${cell('Lessons that build on this', followups, 'Use the library to choose your next topic.')}</div></div>`;
+  }
+  function designLinks(topic) {
+    const ids = designConnections[topic.id] || [];
+    const matches = ids.map(id => window.SYSTEM_DESIGN_INDEX?.find(entry => entry.id === id)).filter(Boolean);
+    if (!matches.length) return '';
+    return `<div class="study-prerequisites"><h3>Apply the idea to a system design</h3><div class="study-design-links">${matches.map(entry => `<a href="system-design-topic.html?id=${encodeURIComponent(entry.id)}"><strong>${E(entry.title)}</strong><span>${E(entry.summary)}</span></a>`).join('')}</div></div>`;
+  }
   function renderLesson(topic,catalog){
     const lesson=window.STUDY_DATA?.lessons[topic.id];if(!lesson)return '';
     const t={...topic,lesson};
     const curriculum=window.STUDY_DATA.curriculum,sequence=curriculum.sequence,index=sequence.indexOf(t.id);
     const get=id=>catalog.find(x=>x.id===id);
-    const prerequisiteLinks=lesson.prerequisites.map(id=>{const x=get(id);return x?`<a href="${link(id)}">${E(x.name)} ↗</a>`:'';}).join('');
     const contents=[['definition','Definition & fundamentals'],['use-cases','Use cases'],['mechanics','How it works'],['tradeoffs','Pros & cons'],['comparison','Compare approaches'],['example','Worked example'],['advanced','Go deeper'],['pitfalls','Common mistakes'],['practice','Check your understanding'],['references','References']];
     const category=E(t.category),studied=completed().has(t.id);
     let html=`<section class="page-intro study-intro"><div class="container"><div class="eyebrow">${category} / Visual study guide</div><h1>${E(t.name)}</h1><p>${E(t.summary)}</p><div class="intro-meta"><span>${E(lesson.level)}</span><span>About ${t.readMinutes||6} min + practice</span><span>10 illustrated sections</span></div><div class="buttons"><a class="button" href="#definition">Start studying ↓</a><button type="button" class="button secondary" id="study-complete" data-study-id="${E(t.id)}" aria-pressed="${studied}">${studied?'Studied ✓':'Mark studied'}</button></div><p class="study-progress-note" id="study-progress-status" role="status">Study progress stays in this browser.</p></div></section>`;
     html+=`<div class="container page-content"><div class="breadcrumb"><a href="technologies.html">Technology library</a><span aria-hidden="true">/</span><span>${E(t.name)}</span></div><div class="study-layout"><aside class="study-nav"><nav aria-label="Lesson sections"><div class="eyebrow">In this lesson</div>${contents.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')}</nav><button class="print-button">Print / save lesson</button>${index>=0?`<a class="text-link" href="ai.html">AI path · Step ${index+1} of ${sequence.length} ↗</a>`:''}<a class="text-link" href="technologies.html">All topics ↗</a></aside><article class="study-content">`;
-    html+=section('definition','01','Definition first',`<p class="study-definition">${E(lesson.definition)}</p><p>${E(lesson.whyItMatters)}</p>${figure(t,'definition')}<h3 class="study-subheading">Build the foundation</h3><dl class="study-terms">${lesson.fundamentals.map(x=>`<div><dt>${E(x.term)}</dt><dd>${E(x.explanation)}</dd></div>`).join('')}</dl><div class="study-prerequisites"><h3>Before you begin</h3>${prerequisiteLinks?`<p>These topics make this lesson easier to follow.</p><div>${prerequisiteLinks}</div>`:'<p>Start here, then follow the examples in order.</p>'}</div>`);
+    html+=section('definition','01','Definition first',`<p class="study-definition">${E(lesson.definition)}</p><p>${E(lesson.whyItMatters)}</p>${figure(t,'definition')}<h3 class="study-subheading">Build the foundation</h3><dl class="study-terms">${lesson.fundamentals.map(x=>`<div><dt>${E(x.term)}</dt><dd>${E(x.explanation)}</dd></div>`).join('')}</dl>${lessonConnections(t, lesson, catalog)}`);
     html+=section('use-cases','02','When to use it',`${figure(t,'useCases')}<div class="study-card-grid">${lesson.useCases.map(x=>`<div class="study-card"><h3>${E(x.title)}</h3><p>${E(x.detail)}</p></div>`).join('')}</div>`);
     html+=section('mechanics','03','How it works, step by step',`${figure(t,'mechanics')}${steps(lesson.mechanics)}`);
     html+=section('tradeoffs','04','Advantages and trade-offs',`${figure(t,'tradeoffs')}<div class="study-procon"><div><h3>Pros</h3>${ul(lesson.pros)}</div><div><h3>Cons & limits</h3>${ul(lesson.cons)}</div></div>`);
     html+=section('comparison','05',`Compare with ${E(lesson.comparison.alternative)}`,`${figure(t,'comparison')}<div class="study-table-wrap" tabindex="0" role="region" aria-label="Comparison of ${E(t.name)} and ${E(lesson.comparison.alternative)}"><table class="study-comparison"><caption class="sr-only">Approach comparison</caption><thead><tr><th scope="col">Question</th><th scope="col">${E(t.name)}</th><th scope="col">${E(lesson.comparison.alternative)}</th></tr></thead><tbody>${lesson.comparison.rows.map(r=>`<tr><th scope="row">${E(r.aspect)}</th><td data-label="${E(t.name)}">${E(r.thisTopic)}</td><td data-label="${E(lesson.comparison.alternative)}">${E(r.alternative)}</td></tr>`).join('')}</tbody></table></div>`);
     const example=lesson.example;
     html+=section('example','06',E(example.title),`<p>${E(example.scenario)}</p>${figure(t,'example')}${steps(example.steps)}<div class="study-result"><h3>Expected result</h3><p>${E(example.result)}</p></div>${example.code?`<div class="study-code-heading"><span>${E(example.codeLanguage||'Teaching example')}</span><button class="study-copy-code" type="button">Copy sample</button></div><pre class="study-code" tabindex="0"><code>${E(example.code)}</code></pre><p class="study-small">A small learning example. Review the linked documentation before adapting it to a real application.</p>`:''}`);
-    html+=section('advanced','07','Build toward advanced use',`${figure(t,'advanced')}<div class="study-card-stack">${lesson.advanced.map(x=>`<div class="study-card"><h3>${E(x.title)}</h3><p>${E(x.detail)}</p></div>`).join('')}</div>`);
+    html+=section('advanced','07','Build toward advanced use',`${figure(t,'advanced')}<div class="study-card-stack">${lesson.advanced.map(x=>`<div class="study-card"><h3>${E(x.title)}</h3><p>${E(x.detail)}</p></div>`).join('')}</div>${designLinks(t)}`);
     html+=section('pitfalls','08','Common mistakes and better choices',`${figure(t,'pitfalls')}${lesson.pitfalls.map(x=>`<div class="study-mistake"><h3>${E(x.mistake)}</h3><p><b>Better approach:</b> ${E(x.better)}</p></div>`).join('')}`);
     const practiceDiagram={title:`Practice ${t.name}`,nodes:['Recall the idea','Explain the diagram','Apply the example','Check your result'],caption:`Use this learning loop to check your understanding of ${t.name}. Try answering before opening each answer.`};
     html+=section('practice','09','Check your understanding',`${figure(t,'practice',practiceDiagram)}${lesson.selfCheck.map(x=>`<details class="study-question"><summary>${E(x.question)}</summary><p>${E(x.answer)}</p></details>`).join('')}<div class="study-exercise"><h3>Try it yourself</h3><p>Change one assumption in the worked example. Explain what changes in the flow, which trade-off matters, and what you would verify. Then compare your explanation with the notes above.</p></div>`);
@@ -126,13 +179,15 @@
     const get=id=>catalog.find(t=>t.id===id),count=sequence.filter(id=>done.has(id)).length;
     const stages=['Foundations','Guided generation','Retrieval','Agents','Evaluation & production'];
     const stageFor=id=>curriculum.topics.find(t=>t.id===id)?.stage||'Agents';
+    const byStage=stages.map(stage=>sequence.filter(id=>stageFor(id)===stage));
     const roadmap={id:'ai-roadmap',name:'AI learning path',lesson:{}};
     const diagram={title:'From foundations to production',nodes:stages,caption:'Build foundations first, then learn controlled generation, retrieval, agents, and reliable delivery. Revisit safety and evaluation throughout.'};
     let html=`<section class="page-intro study-intro"><div class="container"><div class="eyebrow">Study library / AI learning path</div><h1>Learn AI.<br><em>Build your understanding.</em></h1><p>A ${sequence.length}-step sequence from the basics to LLMs, RAG, vector databases, agents, LangChain, and LangGraph. Every topic has explanations, visual diagrams, comparisons, and a worked example.</p><div class="buttons"><a class="button" href="${link(sequence[0])}">Start with AI foundations →</a><a class="button secondary" href="technologies.html?category=AI%20%26%20agents">Browse AI topics</a></div><p class="study-small">This path is learning material. My professional experience is described in the career section.</p></div></section><div class="container page-content"><div class="study-path-progress"><div><h2>Your reading progress</h2><p id="ai-study-progress-text">${count} of ${sequence.length} steps marked studied in this browser</p></div><progress id="ai-study-progress" max="${sequence.length}" value="${count}" aria-label="AI topics studied">${count} of ${sequence.length}</progress></div>${figure(roadmap,'roadmap',diagram)}<p class="study-path-tip">Start in order. If a lesson names a prerequisite, use its link to fill that gap. Use Mark studied on a lesson to save your progress locally.</p>`;
-    for(const stage of stages){
-      const ids=sequence.filter(id=>stageFor(id)===stage);
-      html+=`<section class="study-path-stage"><div class="eyebrow">${stages.indexOf(stage)+1} / Learning stage</div><h2>${E(stage)}</h2><div class="study-path-grid">${ids.map(id=>{const t=get(id),n=sequence.indexOf(id)+1,l=window.STUDY_DATA.lessons[id];return `<article class="study-path-card" data-path-topic="${E(id)}" data-path-level="${E(l.level)}"><div class="study-path-card-top"><span>STEP ${String(n).padStart(2,'0')}</span>${done.has(id)?'<span class="study-done" data-path-status>Studied ✓</span>':`<span data-path-status>${E(l.level)}</span>`}</div><h3><a href="${link(id)}">${E(t.name)}</a></h3><p>${E(t.summary)}</p><a class="text-link" href="${link(id)}">Open lesson →</a></article>`;}).join('')}</div></section>`;
-    }
+    html+=`<nav class="study-stage-map" aria-label="Jump to AI learning stages"><ol>${stages.map((stage,i)=>`<li><a href="#ai-stage-${i+1}"><strong>${E(stage)}</strong><span data-stage-progress="${i}">${byStage[i].filter(id=>done.has(id)).length} of ${byStage[i].length} studied</span></a></li>`).join('')}</ol></nav>`;
+    stages.forEach((stage,i)=>{
+      const ids=byStage[i];
+      html+=`<section class="study-path-stage" id="ai-stage-${i+1}" data-ai-stage="${i}"><h2>${E(stage)}</h2><div class="study-path-grid">${ids.map(id=>{const t=get(id),n=sequence.indexOf(id)+1,l=window.STUDY_DATA.lessons[id];return `<article class="study-path-card" data-path-topic="${E(id)}" data-path-level="${E(l.level)}"><div class="study-path-card-top"><span>STEP ${String(n).padStart(2,'0')}</span>${done.has(id)?'<span class="study-done" data-path-status>Studied ✓</span>':`<span data-path-status>${E(l.level)}</span>`}</div><h3><a href="${link(id)}">${E(t.name)}</a></h3><p>${E(t.summary)}</p><a class="text-link" href="${link(id)}">Open lesson →</a></article>`;}).join('')}</div></section>`;
+    });
     return html+`<div class="study-context"><h2>Keep the distinction clear</h2><p>RAG retrieves supporting material. An agent selects actions using tools. A workflow follows a designed sequence. A graph can support fixed and model-directed paths. These ideas work together, but they solve different problems.</p><a href="technologies.html">Explore the full technology library ↗</a></div></div>`;
   }
   function bind(){
@@ -141,6 +196,10 @@
       const ids=completed(),sequence=window.STUDY_DATA.curriculum.sequence,count=sequence.filter(id=>ids.has(id)).length;
       progress.value=count;document.querySelector('#ai-study-progress-text').textContent=`${count} of ${sequence.length} steps marked studied in this browser`;
       document.querySelectorAll('[data-path-topic]').forEach(card=>{const yes=ids.has(card.dataset.pathTopic),status=card.querySelector('[data-path-status]');status.textContent=yes?'Studied ✓':card.dataset.pathLevel;status.classList.toggle('study-done',yes);});
+      document.querySelectorAll('[data-stage-progress]').forEach(label => {
+        const cards = [...document.querySelectorAll(`[data-ai-stage="${label.dataset.stageProgress}"] [data-path-topic]`)];
+        label.textContent = `${cards.filter(card => ids.has(card.dataset.pathTopic)).length} of ${cards.length} studied`;
+      });
     };
     window.addEventListener('pageshow',syncPathProgress);window.addEventListener('storage',syncPathProgress);
     const complete=document.querySelector('#study-complete');
@@ -154,7 +213,7 @@
       try{await navigator.clipboard.writeText(code);button.textContent='Copied ✓';}catch{button.textContent='Select the sample to copy';}
     }));
     document.querySelectorAll('.study-image-download').forEach(button=>button.addEventListener('click',()=>{
-      const figure=button.closest('figure'),source=figure.querySelector(window.innerWidth<650?'.study-svg-tall':'.study-svg-wide');
+      const figure=button.closest('figure'),source=figure.querySelector(matchMedia('(max-width: 650px)').matches ? '.study-svg-tall' : '.study-svg-wide');
       const copy=source.cloneNode(true);copy.removeAttribute('class');copy.setAttribute('width',copy.viewBox.baseVal.width);copy.setAttribute('height',copy.viewBox.baseVal.height);
       const style=document.createElementNS('http://www.w3.org/2000/svg','style');
       style.textContent='.sd-canvas{fill:#101d28}.sd-box{fill:#1c3038;stroke:#426557;stroke-width:1.5}.sd-accent{fill:#b5efd0;stroke:#b5efd0}.sd-label{fill:#e6f2eb;font:15px Segoe UI,Arial,sans-serif}.sd-accent+.sd-label{fill:#153a2a;font-weight:600}.sd-line{fill:none;stroke:#8bd6b3;stroke-width:2}.sd-step{fill:#8bd6b3;font:11px Segoe UI,Arial,sans-serif}.sd-panel{fill:#172a33;stroke:#426557}.sd-heading{fill:#b5efd0;font:bold 16px Segoe UI,Arial,sans-serif}.sd-detail{fill:#e6f2eb;font:14px Segoe UI,Arial,sans-serif}';copy.insertBefore(style,copy.firstChild);
