@@ -57,6 +57,7 @@
   }
 
   function revealLinkedQuestion() {
+    if (document.getElementById('prep-library')?.hidden) return;
     const target = document.getElementById(location.hash.slice(1));
     if (!target || !target.matches('.prep-question, .prep-topic')) return;
     if (target.hidden || target.closest('[hidden]')) clearFilters();
