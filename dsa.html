@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1118"><title>Data Structures &amp; Algorithms Roadmap | Kuldeep Yadav</title><meta name="description" content="Learn DSA with visual examples, problem-solving patterns, complexity notes, and LeetCode practice from basic to advanced.">
+<meta property="og:title" content="Data Structures &amp; Algorithms Roadmap | Kuldeep Yadav"><meta property="og:description" content="Learn DSA with visual examples, problem-solving patterns, complexity notes, and LeetCode practice from basic to advanced."><meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="theme.css?v=6"><link rel="stylesheet" href="learning.css?v=1"><script src="data.js?v=6" defer></script><script src="system-design-index.js?v=2" defer></script><script src="dsa.js?v=1" defer></script><script src="app.js?v=13" defer></script>
+</head><body data-page="dsa"><a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="container header-inner"><a class="brand" href="index.html" aria-label="Kuldeep Yadav home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M12 10v16m12-16-12 8 12 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-wordmark"><span class="brand-name">Kuldeep Yadav<span class="brand-period">.</span></span><span class="brand-role">BACKEND ENGINEER</span></span></a>
+<nav id="navigation" aria-label="Main navigation"><a href="index.html">Overview</a><a href="experience.html">Experience</a><a href="projects.html">Work</a><a href="technologies.html">Toolkit</a><a href="learning.html" aria-current="location">Learning</a><a href="about.html">About</a></nav><div class="header-actions"><button class="search-open icon-button" aria-label="Search portfolio" title="Search portfolio ( / )"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></button><a class="connect-link" href="contact.html">Let’s connect <span aria-hidden="true">↗</span></a><button class="menu-button icon-button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button></div></div></header>
+<main id="main" tabindex="-1"><section class="page-intro learning-intro"><div class="container"><div class="learning-back"><a href="learning.html">← Learning</a></div><h1>DSA roadmap</h1>
+      <p>Data structures organize information. Algorithms describe the steps to solve a problem. Learn both by tracing small examples and then trying an interview problem yourself.</p>
+      <p class="learning-count">35 lessons · 67 LeetCode problems</p>
+      <a class="button" href="#complexity">Start with time and space complexity <span aria-hidden="true">↓</span></a></div></section>
+    <div class="container page-content learning-content">
+      <nav aria-label="DSA stages"><ol class="dsa-roadmap" role="list"><li><a href="#foundations" data-dsa-stage-link><strong>1. Foundations</strong><span>11 lessons</span></a></li><li><a href="#patterns" data-dsa-stage-link><strong>2. Problem-solving patterns</strong><span>12 lessons</span></a></li><li><a href="#trees-and-graphs" data-dsa-stage-link><strong>3. Trees and graphs</strong><span>7 lessons</span></a></li><li><a href="#advanced" data-dsa-stage-link><strong>4. Advanced techniques</strong><span>5 lessons</span></a></li></ol></nav>
+      <p class="dsa-study-tip">For each lesson, predict the next step in the example. Then solve one linked problem and explain the time and space your solution uses.</p>
+      <div class="dsa-filter" hidden>
+        <label for="dsa-query">Find a topic<input type="search" class="field" id="dsa-query" placeholder="Try sliding window or graphs"></label>
+        <label for="dsa-level">Lesson level<select class="field" id="dsa-level"><option value="">All levels</option><option value="basic">Basic (13)</option><option value="intermediate">Intermediate (16)</option><option value="advanced">Advanced (6)</option></select></label>
+        <button class="button secondary" type="button" id="dsa-clear">Clear filters</button>
+      </div>
+      <p id="dsa-results" role="status" hidden></p>
+      <section id="foundations" class="dsa-stage" aria-labelledby="foundations-title"><h2 id="foundations-title">Foundations</h2><p>Start with the cost of an algorithm, then practise the structures you use to store and visit data.</p><details class="dsa-lesson" id="complexity" data-dsa-level="basic">
+      <summary><span class="dsa-lesson-label"><strong>Time and space complexity</strong><span>Describe how an algorithm&#x27;s work and memory grow as its input gets larger.</span></span><span class="dsa-level dsa-basic">Basic</span></summary>
+      <div class="dsa-lesson-body"><p>Start by defining n: it might be the number of array elements, characters, or graph vertices. Time complexity counts how work grows, rather than predicting exact milliseconds. O(1) means bounded work independent of n; O(n) grows linearly; O(log n) grows slowly because each step removes a constant fraction of the remaining possibilities. Big O describes an upper growth bound, not an exact operation count.</p><p>State whether you mean worst-case, expected, or amortized cost. Amortized cost spreads occasional expensive operations across a sequence. Space complexity includes auxiliary memory such as maps and recursive call frames; say separately whether returned output is included. Count loop iterations carefully: nested loops are not automatically quadratic when their combined movement is bounded.</p>
+        <h4>When to use it</h4><ul><li>Compare approaches before implementing them.</li><li>Estimate whether a solution fits the input limits.</li><li>Explain the memory cost of trading a repeated scan for a lookup table.</li></ul>
+        <figure class="dsa-visual"><figcaption>Find the maximum with one scan</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>values = [3,1,4,2]; assume the array is nonempty.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Initialize</strong><p>Set maximum=3 from the first element; comparisons=0.</p></li><li data-dsa-step><strong>Read 1</strong><p>Compare 1 with 3; keep maximum=3; comparisons=1.</p></li><li data-dsa-step><strong>Read 4</strong><p>Compare 4 with 3; set maximum=4; comparisons=2.</p></li><li data-dsa-step><strong>Read 2</strong><p>Compare 2 with 4; keep maximum=4; comparisons=3.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> Maximum=4. In general, this scan performs n−1 comparisons and keeps one running maximum.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(n) for the demonstrated maximum scan.</dd></div><div><dt>Extra space</dt><dd>O(1) auxiliary space.</dd></div></dl>
+        <p>Assumes fixed-cost comparisons. Empty input needs a defined failure or optional-result contract.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Do not call a hash lookup guaranteed O(1) without stating the implementation and hashing assumptions.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/running-sum-of-1d-array/" target="_blank" rel="noopener noreferrer">Running Sum of 1d Array <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li><li><a href="https://leetcode.com/problems/contains-duplicate/" target="_blank" rel="noopener noreferrer">Contains Duplicate <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#complexity">Link to lesson</a><a href="#arrays-strings">Next · Arrays and strings ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="arrays-strings" data-dsa-level="basic">
+      <summary><span class="dsa-lesson-label"><strong>Arrays and strings</strong><span>Use positions, scans, and carefully defined character rules to process sequences.</span></span><span class="dsa-level dsa-basic">Basic</span></summary>
+      <div class="dsa-lesson-body"><p>An array stores an indexed sequence. Accessing a valid position is constant-time in the usual array model, while finding an unknown value may require a scan. Inserting into the middle of a packed sequence can require shifting later elements. A dynamic array manages capacity separately from its logical size, so an occasional resize copies existing elements.</p><p>Many sequence problems use two positions with different jobs: one reads input while another tracks where accepted output belongs. Write down which part is already correct before advancing them. Strings add representation rules: Java strings are immutable, and a UTF-16 char is not always a complete Unicode character. Decide whether a problem uses ASCII, code points, or user-perceived characters before choosing comparisons.</p>
+        <h4>When to use it</h4><ul><li>Scan, filter, or reorder a sequence.</li><li>Use two pointers to preserve order while changing an array.</li><li>Compare text after explicitly defined normalization.</li></ul>
+        <figure class="dsa-visual"><figcaption>Move zeroes while preserving other values</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>values = [0,5,0,2]; write=0.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Skip the first zero</strong><p>Read index 0. Write stays 0; array remains [0,5,0,2].</p></li><li data-dsa-step><strong>Keep 5</strong><p>Read index 1 and copy 5 to index 0. Array=[5,5,0,2]; write=1.</p></li><li data-dsa-step><strong>Skip the next zero</strong><p>Read index 2. Write remains 1.</p></li><li data-dsa-step><strong>Keep 2</strong><p>Read index 3 and copy 2 to index 1. Array=[5,2,0,2]; write=2.</p></li><li data-dsa-step><strong>Fill the unused suffix</strong><p>Write zeroes from index 2 onward, producing [5,2,0,0].</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> [5,2,0,0]; nonzero values keep their original relative order.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(n) for the demonstrated read pass and suffix fill.</dd></div><div><dt>Extra space</dt><dd>O(1) auxiliary space with in-place array updates.</dd></div></dl>
+        <p>The example mutates its input; returning a separate copied array would require O(n) output space.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> A successful write pointer does not make the unread suffix valid output; finish the remaining positions deliberately.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/move-zeroes/" target="_blank" rel="noopener noreferrer">Move Zeroes <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li><li><a href="https://leetcode.com/problems/valid-palindrome/" target="_blank" rel="noopener noreferrer">Valid Palindrome <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#arrays-strings">Link to lesson</a><a href="#matrix-traversal">Next · Matrices and grid traversal ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="matrix-traversal" data-dsa-level="basic">
+      <summary><span class="dsa-lesson-label"><strong>Matrices and grid traversal</strong><span>Think in rows, columns, and edges before moving through a grid.</span></span><span class="dsa-level dsa-basic">Basic</span></summary>
+      <div class="dsa-lesson-body"><p>A matrix stores values by row and column. Read grid[r][c] as row r, column c. If you move one step right, only the column changes. For a rectangular grid with R rows and C columns, valid indexes are 0 through R − 1 and 0 through C − 1.</p><p>When every cell needs processing, nested loops are a good first choice. When only connected cells matter, use breadth-first or depth-first search with a visited check. Decide whether only the four sides count as neighbors or whether diagonal moves are allowed too.</p>
+        <h4>When to use it</h4><ul><li>Scan a board for marked cells.</li><li>Move between nearby cells in a map.</li><li>Transform an image or visit a grid in a special order.</li></ul>
+        <figure class="dsa-visual"><figcaption>Count ones in a rectangular grid</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>grid = [[1, 0, 1], [0, 1, 0]]</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Start at row 0, column 0</strong><p>Initialize count = 0. The grid has 2 rows and 3 columns.</p></li><li data-dsa-step><strong>Finish the first row</strong><p>Read 1, 0, 1 from left to right. The count is now 2.</p></li><li data-dsa-step><strong>Finish the second row</strong><p>Read 0, 1, 0. The middle cell increases the count to 3.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> There are 3 ones. Every cell was checked exactly once.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(R × C)</dd></div><div><dt>Extra space</dt><dd>O(1)</dd></div></dl>
+        <p>For the counting scan shown here. A graph traversal that keeps a visited table can use O(R × C) auxiliary space.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Using the number of rows as the column bound fails on a rectangular grid. Check an empty grid before reading its first row if the problem permits empty input.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/reshape-the-matrix/" target="_blank" rel="noopener noreferrer">Reshape the Matrix <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li><li><a href="https://leetcode.com/problems/rotate-image/" target="_blank" rel="noopener noreferrer">Rotate Image <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#matrix-traversal">Link to lesson</a><a href="#hashing">Next · Hash maps and hash sets ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="hashing" data-dsa-level="basic">
+      <summary><span class="dsa-lesson-label"><strong>Hash maps and hash sets</strong><span>Trade extra memory for efficient membership checks, counting, and key-based lookups.</span></span><span class="dsa-level dsa-basic">Basic</span></summary>
+      <div class="dsa-lesson-body"><p>A hash function turns a key into a value used to choose a storage bucket. A set tracks membership, while a map associates each key with a value. Different keys can collide, so the structure must still distinguish them using its equality rules. Equal keys must have compatible hash values; a matching hash alone does not prove equality.</p><p>Hashing often removes a repeated search. During a scan, store exactly the information that later elements need: a previous index, a frequency, or a grouping key. Explain when the information is inserted. For pair problems, checking before insertion avoids reusing the current element. Expected constant-time lookup relies on appropriate hashing and key costs; ordering is a separate requirement.</p>
+        <h4>When to use it</h4><ul><li>Detect duplicates or count frequencies.</li><li>Find a previously seen complement during a scan.</li><li>Group values by a stable, consistently defined key.</li></ul>
+        <figure class="dsa-visual"><figcaption>Find two distinct positions summing to seven</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>values = [4,1,6,3]; target=7; seen={}.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Read 4</strong><p>Need 3. It is absent, so store 4→index 0.</p></li><li data-dsa-step><strong>Read 1</strong><p>Need 6. It is absent, so store 1→index 1. Seen now contains 4 and 1.</p></li><li data-dsa-step><strong>Read 6</strong><p>Need 1. Lookup finds the earlier index 1, different from the current index 2.</p></li><li data-dsa-step><strong>Return the pair</strong><p>Return indices [1,2]; their values are 1 and 6.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> Indices [1,2] satisfy 1+6=7 without reusing a position.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>Expected O(n) for a full complement-lookup scan.</dd></div><div><dt>Extra space</dt><dd>O(n) auxiliary space in the worst case.</dd></div></dl>
+        <p>Assumes expected constant-time map operations and fixed-cost keys; pathological hashing can worsen runtime.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Changing equality-relevant fields of a key while it is stored can make lookups unreliable.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/two-sum/" target="_blank" rel="noopener noreferrer">Two Sum <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li><li><a href="https://leetcode.com/problems/group-anagrams/" target="_blank" rel="noopener noreferrer">Group Anagrams <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#hashing">Link to lesson</a><a href="#linked-lists">Next · Linked lists and pointer changes ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="linked-lists" data-dsa-level="basic">
+      <summary><span class="dsa-lesson-label"><strong>Linked lists and pointer changes</strong><span>Follow node links and preserve access to the remaining chain while updating them.</span></span><span class="dsa-level dsa-basic">Basic</span></summary>
+      <div class="dsa-lesson-body"><p>A singly linked list contains nodes holding a value and a link to the next node. Unlike an array, it does not provide direct indexed access: reaching position k requires following links. A doubly linked list also keeps previous links, using more memory to support movement in both directions.</p><p>Insertion or deletion can be constant-time when the required node and predecessor are already known; finding that location may still take linear time. Draw references before modifying them. Save a node&#x27;s original next link before overwriting it, and keep the head correct when the first node changes. Empty lists, single nodes, and cycles require deliberate treatment; ordinary traversal assumes the chain eventually ends.</p>
+        <h4>When to use it</h4><ul><li>Rearrange nodes without shifting array elements.</li><li>Merge sorted chains by changing links.</li><li>Practice ownership, pointer invariants, and cycle detection.</li></ul>
+        <figure class="dsa-visual"><figcaption>Reverse a three-node chain iteratively</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>head=7→2→9→null; previous=null; current=head.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Start with two regions</strong><p>The reversed prefix is empty; the unread chain is 7→2→9.</p></li><li data-dsa-step><strong>Reverse node 7</strong><p>Save next=2, point 7.next to null, then set previous=7 and current=2.</p></li><li data-dsa-step><strong>Reverse node 2</strong><p>Save next=9, point 2.next to 7, then set previous=2 and current=9.</p></li><li data-dsa-step><strong>Reverse node 9</strong><p>Save next=null, point 9.next to 2, then set previous=9 and current=null.</p></li><li data-dsa-step><strong>Return the new head</strong><p>Current is null, so traversal is complete. Previous points to 9→2→7→null.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> New head=9, with all original nodes retained exactly once.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(n) for iterative reversal of an acyclic n-node list.</dd></div><div><dt>Extra space</dt><dd>O(1) auxiliary space.</dd></div></dl>
+        <p>A recursive reversal usually uses O(n) call-stack space, even when it creates no new nodes.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Overwriting current.next before saving it can lose the only reference to the unread suffix.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/reverse-linked-list/" target="_blank" rel="noopener noreferrer">Reverse Linked List <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li><li><a href="https://leetcode.com/problems/merge-two-sorted-lists/" target="_blank" rel="noopener noreferrer">Merge Two Sorted Lists <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#linked-lists">Link to lesson</a><a href="#stacks">Next · Stacks and last-in-first-out order ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="stacks" data-dsa-level="basic">
+      <summary><span class="dsa-lesson-label"><strong>Stacks and last-in-first-out order</strong><span>Keep the most recent unfinished item available for immediate inspection or removal.</span></span><span class="dsa-level dsa-basic">Basic</span></summary>
+      <div class="dsa-lesson-body"><p>A stack follows last in, first out: push adds an item at the top, pop removes the top, and peek inspects it. This fits nested work because the newest unfinished operation normally completes first. A call stack applies the same idea to active method calls and their return points.</p><p>For bracket matching, store opening brackets and require each closing bracket to match the current top. Emptying the stack too early is a failure, and leftover openings are also a failure. More advanced stacks can retain extra information, such as a running minimum. A monotonic stack maintains values in a chosen order; each element being pushed and removed at most once can explain a linear total cost.</p>
+        <h4>When to use it</h4><ul><li>Match nested brackets or track unfinished work.</li><li>Implement undo history or iterative depth-first traversal.</li><li>Maintain running minima or nearest-greater-element candidates.</li></ul>
+        <figure class="dsa-visual"><figcaption>Check nested brackets</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>text = &quot;([])&quot;; stack starts empty; top is shown on the right.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Read opening parenthesis</strong><p>Push &#x27;(&#x27;. Stack=[&#x27;(&#x27;].</p></li><li data-dsa-step><strong>Read opening square bracket</strong><p>Push &#x27;[&#x27;. Stack=[&#x27;(&#x27;, &#x27;[&#x27;].</p></li><li data-dsa-step><strong>Read closing square bracket</strong><p>The top is &#x27;[&#x27;, so pop it. Stack=[&#x27;(&#x27;].</p></li><li data-dsa-step><strong>Read closing parenthesis</strong><p>The top is &#x27;(&#x27;, so pop it. Input is finished and stack=[].</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> Valid: every closing bracket matched the most recent unmatched opening bracket.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(n) for checking n brackets with constant-time end operations.</dd></div><div><dt>Extra space</dt><dd>O(n) auxiliary space for a fully nested input.</dd></div></dl>
+        <p>A resizable-array stack can have occasional O(n) growth operations while pushes remain amortized O(1).</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Counting openings and closings is insufficient: &#x27;([)]&#x27; has balanced counts but incorrect nesting.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/valid-parentheses/" target="_blank" rel="noopener noreferrer">Valid Parentheses <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li><li><a href="https://leetcode.com/problems/min-stack/" target="_blank" rel="noopener noreferrer">Min Stack <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#stacks">Link to lesson</a><a href="#queues-deques">Next · Queues and double-ended queues ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="queues-deques" data-dsa-level="basic">
+      <summary><span class="dsa-lesson-label"><strong>Queues and double-ended queues</strong><span>Process the oldest waiting item first, or work efficiently at either end of a sequence.</span></span><span class="dsa-level dsa-basic">Basic</span></summary>
+      <div class="dsa-lesson-body"><p>A queue follows first in, first out: add at the back and remove from the front. It models waiting work and supports breadth-first traversal, where earlier discoveries are processed first. A deque, pronounced &#x27;deck&#x27;, supports insertion and removal at both ends and can implement either queue or stack behavior.</p><p>A circular array can reuse storage as front and back positions move. Do not implement every dequeue by shifting an entire array. A monotonic deque is a more advanced pattern for keeping useful window candidates; it removes expired indices and candidates dominated by newer values. Capacity rules are separate from ordering: a queue can still grow without bound unless the application or implementation limits it.</p>
+        <h4>When to use it</h4><ul><li>Process waiting jobs in arrival order.</li><li>Traverse a tree or graph level by level.</li><li>Use both ends to maintain sliding-window candidates.</li></ul>
+        <figure class="dsa-visual"><figcaption>Process arrivals in order</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>Empty FIFO queue; arrivals A, B, then C after the first removal.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Enqueue A</strong><p>Add A at the back. Queue front→back=[A].</p></li><li data-dsa-step><strong>Enqueue B</strong><p>Add B at the back. Queue=[A,B].</p></li><li data-dsa-step><strong>Dequeue</strong><p>Remove the oldest item A. Queue=[B].</p></li><li data-dsa-step><strong>Enqueue C</strong><p>Add C at the back. Queue=[B,C].</p></li><li data-dsa-step><strong>Dequeue again</strong><p>Remove B. Queue=[C], so C will be processed next.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> Removal order so far is A, then B; C remains waiting.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>Amortized O(1) per end insertion and O(1) front removal for a typical resizable circular-array deque.</dd></div><div><dt>Extra space</dt><dd>O(n) storage for n queued elements.</dd></div></dl>
+        <p>An insertion that grows the backing array can cost O(n). Arbitrary membership searches remain O(n).</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> A priority queue selects by priority, so it does not provide ordinary FIFO arrival order.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/implement-queue-using-stacks/" target="_blank" rel="noopener noreferrer">Implement Queue using Stacks <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li><li><a href="https://leetcode.com/problems/sliding-window-maximum/" target="_blank" rel="noopener noreferrer">Sliding Window Maximum <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-hard">Hard</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#queues-deques">Link to lesson</a><a href="#recursion">Next · Recursion and the call stack ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="recursion" data-dsa-level="intermediate">
+      <summary><span class="dsa-lesson-label"><strong>Recursion and the call stack</strong><span>Solve a problem through smaller calls, a reachable stopping condition, and a clear return rule.</span></span><span class="dsa-level dsa-intermediate">Intermediate</span></summary>
+      <div class="dsa-lesson-body"><p>A recursive method calls itself with a smaller or otherwise progressing state. It needs a base case that returns directly and a step that moves toward that case. Each unfinished call keeps a frame containing its local state and return point. When the smallest call returns, earlier calls resume in reverse order.</p><p>Trace both the downward calls and the returning results. One recursive call per level can be linear, while branching calls may produce exponentially much work. Memoization stores answers to repeated states, but it cannot remove the cost of producing genuinely exponential output, such as all subsets. Deep recursion can exhaust stack space; an iterative loop or explicit stack may be safer when depth is large.</p>
+        <h4>When to use it</h4><ul><li>Process naturally nested structures such as trees.</li><li>Explore choices with backtracking.</li><li>Express divide-and-conquer work with a provable stopping condition.</li></ul>
+        <figure class="dsa-visual"><figcaption>Trace a small factorial</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>factorial(3), for nonnegative integers; base case factorial(0)=factorial(1)=1.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Call factorial(3)</strong><p>Wait for factorial(2), remembering a pending multiplication by 3.</p></li><li data-dsa-step><strong>Call factorial(2)</strong><p>Wait for factorial(1), remembering a pending multiplication by 2.</p></li><li data-dsa-step><strong>Reach the base case</strong><p>factorial(1) returns 1 without another recursive call.</p></li><li data-dsa-step><strong>Return from factorial(2)</strong><p>Resume its frame and calculate 2×1=2.</p></li><li data-dsa-step><strong>Return from factorial(3)</strong><p>Resume the original frame and calculate 3×2=6.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> factorial(3)=6. Negative arguments must be rejected before this recurrence is used.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(n) calls for the demonstrated factorial recurrence.</dd></div><div><dt>Extra space</dt><dd>O(n) call-stack space.</dd></div></dl>
+        <p>Assumes constant-cost arithmetic and representable results. Arbitrarily large integers add growing arithmetic and storage costs.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> A base case is ineffective if some valid execution never moves toward it.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/fibonacci-number/" target="_blank" rel="noopener noreferrer">Fibonacci Number <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li><li><a href="https://leetcode.com/problems/subsets/" target="_blank" rel="noopener noreferrer">Subsets <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#recursion">Link to lesson</a><a href="#sorting">Next · Sorting and order guarantees ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="sorting" data-dsa-level="intermediate">
+      <summary><span class="dsa-lesson-label"><strong>Sorting and order guarantees</strong><span>Arrange values by a consistent comparison rule to make later processing simpler.</span></span><span class="dsa-level dsa-intermediate">Intermediate</span></summary>
+      <div class="dsa-lesson-body"><p>Sorting establishes an order such as ascending numbers or timestamp followed by identifier. A comparator must describe a consistent ordering. Stability means equal-key items retain their original relative order; it matters when earlier ordering carries meaning. In-place sorting limits extra storage but still changes the input.</p><p>Algorithms have different guarantees. Merge sort combines sorted halves and offers O(n log n) worst-case comparisons with a typical O(n) array buffer. Quicksort is commonly O(n log n) on average but can be quadratic with poor partitions. Bounded integer keys may allow non-comparison approaches. Choose according to required guarantees, memory, data type, and library contract rather than assuming every sorting function behaves identically.</p>
+        <h4>When to use it</h4><ul><li>Prepare data for binary search or ordered grouping.</li><li>Merge overlapping intervals after ordering their starts.</li><li>Create deterministic output with an explicit tie-break rule.</li></ul>
+        <figure class="dsa-visual"><figcaption>Merge sort on four values</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>values=[7,2,6,1]; sort ascending.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Split the range</strong><p>Divide [7,2,6,1] into [7,2] and [6,1].</p></li><li data-dsa-step><strong>Reach single values</strong><p>Split the halves into [7], [2], [6], and [1], each already sorted.</p></li><li data-dsa-step><strong>Merge adjacent singles</strong><p>Compare each pair to produce sorted halves [2,7] and [1,6].</p></li><li data-dsa-step><strong>Merge the sorted halves</strong><p>Choose 1, then 2, then 6, then the remaining 7, producing [1,2,6,7].</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> [1,2,6,7]. Choosing the left item on equality makes the usual merge stable.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(n log n) worst-case time for standard merge sort.</dd></div><div><dt>Extra space</dt><dd>O(n) auxiliary array storage, plus O(log n) recursive frames.</dd></div></dl>
+        <p>Assumes constant-cost comparisons. This is merge sort&#x27;s cost, not a promise about every sorting algorithm.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Subtracting integer keys inside a comparator can overflow; use a comparison operation instead.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/sort-colors/" target="_blank" rel="noopener noreferrer">Sort Colors <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li><li><a href="https://leetcode.com/problems/sort-an-array/" target="_blank" rel="noopener noreferrer">Sort an Array <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#sorting">Link to lesson</a><a href="#binary-search">Next · Binary search and boundary invariants ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="binary-search" data-dsa-level="basic">
+      <summary><span class="dsa-lesson-label"><strong>Binary search and boundary invariants</strong><span>Discard half of a sorted or monotonic search space while preserving the answer&#x27;s possible location.</span></span><span class="dsa-level dsa-basic">Basic</span></summary>
+      <div class="dsa-lesson-body"><p>Binary search compares a middle position and removes a region that cannot contain the required answer. Sorted arrays provide this property, but the wider idea is a monotonic condition: once it becomes true, it stays true across the remaining ordered positions. Random-access arrays make reaching the midpoint constant-time.</p><p>Choose one interval convention and preserve it. For a lower bound, search a half-open range [low,high) for the first value at least the target. Move low to mid+1 when the middle value is too small; otherwise move high to mid. At termination low is an insertion boundary, not automatically a matching element. Check the array limit and equality separately, including empty input and repeated values.</p>
+        <h4>When to use it</h4><ul><li>Find a target in a sorted array.</li><li>Locate the first position satisfying a monotonic condition.</li><li>Find insertion boundaries or ranges of equal values.</li></ul>
+        <figure class="dsa-visual"><figcaption>Find the first position of eight</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>values=[2,5,8,8,12]; target=8; use a half-open lower-bound search.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Initialize the range</strong><p>low=0 and high=5, so every array position remains possible.</p></li><li data-dsa-step><strong>Inspect the middle</strong><p>mid=2 and values[2]=8. Set high=2: index 2 remains a boundary candidate while the next search examines earlier indices [0,2).</p></li><li data-dsa-step><strong>Inspect the smaller range</strong><p>mid=1 and values[1]=5. It is too small, so set low=2.</p></li><li data-dsa-step><strong>Finish and verify</strong><p>low=high=2. Index 2 is within the array and holds 8, so it is the first match.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> First matching index=2. If equality had failed at the boundary, the target would be absent.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(log n) comparisons on a random-access sorted array.</dd></div><div><dt>Extra space</dt><dd>O(1) auxiliary space for an iterative implementation.</dd></div></dl>
+        <p>Sorting unsorted input has its own cost. Repeated midpoint access on a linked list does not have the same guarantee.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Mixing inclusive and half-open update rules can skip an answer or create an infinite loop.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/binary-search/" target="_blank" rel="noopener noreferrer">Binary Search <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li><li><a href="https://leetcode.com/problems/search-insert-position/" target="_blank" rel="noopener noreferrer">Search Insert Position <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#binary-search">Link to lesson</a><a href="#prefix-sums">Next · Prefix sums and range queries ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="prefix-sums" data-dsa-level="intermediate">
+      <summary><span class="dsa-lesson-label"><strong>Prefix sums and range queries</strong><span>Precompute cumulative totals so a range sum becomes a subtraction of two boundaries.</span></span><span class="dsa-level dsa-intermediate">Intermediate</span></summary>
+      <div class="dsa-lesson-body"><p>A prefix sum stores the total before a boundary. With n input elements, create n+1 entries and set prefix[0]=0. Then prefix[i+1]=prefix[i]+values[i]. The sum of an inclusive range [left,right] is prefix[right+1]−prefix[left], because the earlier shared portion cancels.</p><p>This representation handles ranges beginning at index zero without a special subtraction case. It works with negative numbers too. Preprocessing pays off when many queries share unchanged input. Frequent updates need a different strategy, since one changed element affects later prefixes. Prefix totals can also become map keys for subarray-counting problems; that extension requires counting earlier totals carefully, rather than assuming every prefix occurs only once.</p>
+        <h4>When to use it</h4><ul><li>Answer repeated sum queries on an unchanged array.</li><li>Compute sums of fixed or selected contiguous ranges.</li><li>Combine cumulative totals with frequencies to count target-sum subarrays.</li></ul>
+        <figure class="dsa-visual"><figcaption>Sum an inclusive range with a negative value</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>values=[4,-2,5]; query left=1, right=2, using zero-based indices.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Create the empty prefix</strong><p>prefix[0]=0 represents the sum of no elements.</p></li><li data-dsa-step><strong>Add the first value</strong><p>prefix[1]=0+4=4.</p></li><li data-dsa-step><strong>Add the negative value</strong><p>prefix[2]=4−2=2.</p></li><li data-dsa-step><strong>Finish the prefixes</strong><p>prefix[3]=2+5=7, so prefix=[0,4,2,7].</p></li><li data-dsa-step><strong>Subtract the boundaries</strong><p>Range [1,2] has sum prefix[3]−prefix[1]=7−4=3.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> The requested values are [-2,5], and their sum is 3.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(n) preprocessing and O(1) per range query; O(n+q) for q queries.</dd></div><div><dt>Extra space</dt><dd>O(n) auxiliary prefix storage.</dd></div></dl>
+        <p>Assumes constant-cost arithmetic. Choose a numeric type that fits cumulative totals, not only individual elements.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> For an inclusive right endpoint, subtract prefix[left] from prefix[right+1], not prefix[right].</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/running-sum-of-1d-array/" target="_blank" rel="noopener noreferrer">Running Sum of 1d Array <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li><li><a href="https://leetcode.com/problems/subarray-sum-equals-k/" target="_blank" rel="noopener noreferrer">Subarray Sum Equals K <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#prefix-sums">Link to lesson</a><a href="#two-pointers">Next · Two pointers ↓</a></div>
+      </div></details></section><section id="patterns" class="dsa-stage" aria-labelledby="patterns-title"><h2 id="patterns-title">Problem-solving patterns</h2><p>Recognize what the question is asking for and use that clue to choose a technique.</p><details class="dsa-lesson" id="two-pointers" data-dsa-level="basic">
+      <summary><span class="dsa-lesson-label"><strong>Two pointers</strong><span>Move two indices using a rule that safely eliminates candidates instead of testing every pair.</span></span><span class="dsa-level dsa-basic">Basic</span></summary>
+      <div class="dsa-lesson-body"><p>For a sorted pair-sum problem, place one pointer at each end. If the sum is too small, advance the left pointer; if too large, retreat the right pointer. Sorting justifies each discard: keeping the smaller endpoint cannot improve a sum that is already too small with the largest available partner.</p><p>Explain why each movement makes discarded candidates impossible. Compaction and slow/fast traversal are other two-pointer variants, with different movement proofs. Sorted input is required by this particular pair-sum method.</p>
+        <h4>When to use it</h4><ul><li>Find a pair in sorted data with a monotonic comparison.</li><li>Compare characters from opposite ends.</li><li>Compact a sequence using separate read and write positions.</li></ul>
+        <figure class="dsa-visual"><figcaption>Find a pair totaling ten</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>Sorted values [1, 3, 4, 6, 8], target 10; return zero-based indices.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Compare the ends</strong><p>Indices 0 and 4 give 1 + 8 = 9. Advance left because the sum is too small.</p></li><li data-dsa-step><strong>Reduce the large sum</strong><p>Indices 1 and 4 give 3 + 8 = 11. Retreat right.</p></li><li data-dsa-step><strong>Increase the small sum</strong><p>Indices 1 and 3 give 3 + 6 = 9. Advance left again.</p></li><li data-dsa-step><strong>Find the pair</strong><p>Indices 2 and 3 give 4 + 6 = 10. Return these distinct indices.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> Indices [2, 3], containing values 4 and 6.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(n)</dd></div><div><dt>Extra space</dt><dd>O(1) extra space</dd></div></dl>
+        <p>For this scan of already sorted input. Sorting unsorted data adds cost and may change original indices.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Moving pointers without a discard argument can skip valid answers, especially when the input is unsorted.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/" target="_blank" rel="noopener noreferrer">Two Sum II - Input Array Is Sorted <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li><li><a href="https://leetcode.com/problems/valid-palindrome/" target="_blank" rel="noopener noreferrer">Valid Palindrome <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#two-pointers">Link to lesson</a><a href="#sliding-window">Next · Sliding window ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="sliding-window" data-dsa-level="intermediate">
+      <summary><span class="dsa-lesson-label"><strong>Sliding window</strong><span>Maintain information about a contiguous range while its left and right boundaries move forward.</span></span><span class="dsa-level dsa-intermediate">Intermediate</span></summary>
+      <div class="dsa-lesson-body"><p>Expand right to include new input, then advance left until the validity rule holds. For unique characters, remember each character’s latest position. On repetition, move left past its previous occurrence without ever moving left backward.</p><p>Define the window’s meaning and when to update the best answer. Fixed-size and variable-size windows differ. Simple sum-threshold shrinking needs suitable monotonicity, commonly positive or nonnegative numbers; arbitrary negatives can invalidate it. Uniqueness windows instead depend on occurrence state.</p>
+        <h4>When to use it</h4><ul><li>The answer is a contiguous substring or subarray.</li><li>Validity can be restored through justified left-boundary movement.</li><li>Window state can be updated without rescanning the whole range.</li></ul>
+        <figure class="dsa-visual"><figcaption>Longest substring with unique characters</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>String abcae; track a zero-based left boundary and latest character positions.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Build the first valid window</strong><p>Read a, b, then c. The window is abc at indices 0–2, and the best length is 3.</p></li><li data-dsa-step><strong>Handle the repeated a</strong><p>At index 3, the previous a was at 0. Advance left to 1; bca is valid with length 3.</p></li><li data-dsa-step><strong>Extend with e</strong><p>At index 4, e is new to the current window. bcae has length 4, so update the best.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> Maximum length 4, represented by bcae.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>Expected O(n)</dd></div><div><dt>Extra space</dt><dd>O(min(n, A))</dd></div></dl>
+        <p>For the shown last-position hash-map method; A is alphabet size and map operations are assumed expected O(1).</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Setting left directly from an old occurrence can move it backward; use the maximum of its current and proposed positions.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" target="_blank" rel="noopener noreferrer">Longest Substring Without Repeating Characters <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li><li><a href="https://leetcode.com/problems/minimum-size-subarray-sum/" target="_blank" rel="noopener noreferrer">Minimum Size Subarray Sum <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#sliding-window">Link to lesson</a><a href="#intervals">Next · Intervals ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="intervals" data-dsa-level="intermediate">
+      <summary><span class="dsa-lesson-label"><strong>Intervals</strong><span>Sort ranges by a useful boundary, then reason about overlap, gaps, or compatible choices.</span></span><span class="dsa-level dsa-intermediate">Intermediate</span></summary>
+      <div class="dsa-lesson-body"><p>An interval represents a range with a start and end. For merging, sort by start and keep the active merged range. If the next range overlaps it, extend the end to their maximum. Otherwise save the active range and begin a new one.</p><p>Define endpoints first: touching closed ranges overlap, while half-open scheduling ranges can meet without overlap. Merging, inserting, and selecting compatible meetings have different rules; sorting by start is not always appropriate.</p>
+        <h4>When to use it</h4><ul><li>Inputs describe time spans, occupied ranges, or segments.</li><li>You need their union, intersections, or uncovered gaps.</li><li>A sorted boundary exposes which ranges can interact next.</li></ul>
+        <figure class="dsa-visual"><figcaption>Merge touching closed ranges</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>Closed intervals [[5, 7], [1, 3], [3, 4], [9, 10]]; touching counts as overlap.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Sort and initialize</strong><p>Sort to [1,3], [3,4], [5,7], [9,10]. Start the active range at [1,3].</p></li><li data-dsa-step><strong>Merge the touching range</strong><p>Start 3 is at most active end 3. Extend the active end to 4, forming [1,4].</p></li><li data-dsa-step><strong>Close the first gap</strong><p>Start 5 exceeds 4. Save [1,4] and make [5,7] active.</p></li><li data-dsa-step><strong>Finish the remaining ranges</strong><p>Start 9 exceeds 7. Save [5,7], then append final active range [9,10].</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> Merged ranges [[1, 4], [5, 7], [9, 10]].</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(n log n)</dd></div><div><dt>Extra space</dt><dd>O(n) including output</dd></div></dl>
+        <p>Sorting dominates the O(n) merge scan. Additional sorting workspace depends on the chosen implementation.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Using the wrong strict or non-strict overlap comparison changes the meaning of touching endpoints.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/merge-intervals/" target="_blank" rel="noopener noreferrer">Merge Intervals <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li><li><a href="https://leetcode.com/problems/insert-interval/" target="_blank" rel="noopener noreferrer">Insert Interval <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#intervals">Link to lesson</a><a href="#monotonic-stack">Next · Monotonic stack ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="monotonic-stack" data-dsa-level="intermediate">
+      <summary><span class="dsa-lesson-label"><strong>Monotonic stack</strong><span>Keep unresolved candidates in value order so a new item can settle several earlier questions.</span></span><span class="dsa-level dsa-intermediate">Intermediate</span></summary>
+      <div class="dsa-lesson-body"><p>A monotonic stack preserves an ordered property among its stored candidates. To find the next strictly warmer day, store unresolved day indices with non-increasing temperatures from bottom to top. A warmer arrival removes cooler indices and answers each using the difference in positions.</p><p>Store indices when answers need distances. Equal temperature is not strictly warmer. One arrival may pop many entries, but each index is pushed once and popped at most once, explaining linear total work despite the nested loop.</p>
+        <h4>When to use it</h4><ul><li>Find the next or previous greater/smaller element.</li><li>A new value makes older candidates permanently irrelevant.</li><li>You need a boundary or distance to a qualifying neighbor.</li></ul>
+        <figure class="dsa-visual"><figcaption>Wait for a strictly warmer temperature</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>Temperatures [30, 28, 31, 29]; initialize all waiting times to zero.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Push day 0</strong><p>Temperature 30 has no answer yet. Stack indices: [0].</p></li><li data-dsa-step><strong>Push cooler day 1</strong><p>Temperature 28 does not resolve day 0. Stack indices: [0,1].</p></li><li data-dsa-step><strong>Resolve with day 2</strong><p>Temperature 31 pops day 1 and day 0, assigning waits 1 and 2. Push day 2.</p></li><li data-dsa-step><strong>Finish with day 3</strong><p>Temperature 29 resolves nothing, so push it. Unresolved days 2 and 3 keep waiting time zero.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> Waiting times [2, 1, 0, 0].</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(n)</dd></div><div><dt>Extra space</dt><dd>O(n)</dd></div></dl>
+        <p>For the shown next-warmer scan, including its stack and answer array; total pushes and pops are linear.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Popping equal temperatures would incorrectly treat an equal day as a strictly warmer one.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/daily-temperatures/" target="_blank" rel="noopener noreferrer">Daily Temperatures <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li><li><a href="https://leetcode.com/problems/next-greater-element-i/" target="_blank" rel="noopener noreferrer">Next Greater Element I <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#monotonic-stack">Link to lesson</a><a href="#heaps">Next · Heaps and top-k selection ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="heaps" data-dsa-level="intermediate">
+      <summary><span class="dsa-lesson-label"><strong>Heaps and top-k selection</strong><span>Maintain the most urgent or extreme candidate without keeping every stored value fully sorted.</span></span><span class="dsa-level dsa-intermediate">Intermediate</span></summary>
+      <div class="dsa-lesson-body"><p>A min-heap exposes its smallest value efficiently; a max-heap exposes its largest. For the kth largest value, retain a min-heap of at most k elements. Once full, its root is the smallest retained candidate. Replace that root only when a larger arrival deserves a place.</p><p>The heap retains the largest k values seen, counting duplicates. Its root is therefore the kth largest at completion. A heap is not fully sorted. Streaming medians and other heap problems need different invariants.</p>
+        <h4>When to use it</h4><ul><li>Repeatedly extract the next minimum or maximum.</li><li>Keep a small top-k set from a much larger stream.</li><li>Combine ordered sources using their current smallest candidates.</li></ul>
+        <figure class="dsa-visual"><figcaption>Keep the two largest values</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>Values [6, 2, 9, 4], k = 2; heap contents below are sets of retained values, not array layouts.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Fill the heap</strong><p>Process 6 and 2. Retain {2,6}, with minimum 2 at the root.</p></li><li data-dsa-step><strong>Admit 9</strong><p>Since 9 exceeds root 2, replace 2. Retain {6,9}, with root 6.</p></li><li data-dsa-step><strong>Reject 4</strong><p>Since 4 does not exceed root 6, retain {6,9}. The root is the second largest.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> Second-largest value 6.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(n log(k + 1))</dd></div><div><dt>Extra space</dt><dd>O(k)</dd></div></dl>
+        <p>For this bounded min-heap method with 1 ≤ k ≤ n. The +1 also expresses the linear k=1 case correctly.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Using a max-heap of size k for this exact retention rule exposes the wrong value to evict.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/kth-largest-element-in-an-array/" target="_blank" rel="noopener noreferrer">Kth Largest Element in an Array <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li><li><a href="https://leetcode.com/problems/find-median-from-data-stream/" target="_blank" rel="noopener noreferrer">Find Median from Data Stream <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-hard">Hard</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#heaps">Link to lesson</a><a href="#binary-search-answer">Next · Binary search on the answer ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="binary-search-answer" data-dsa-level="advanced">
+      <summary><span class="dsa-lesson-label"><strong>Binary search on the answer</strong><span>Search a range of possible answers when a feasibility check changes in only one direction.</span></span><span class="dsa-level dsa-advanced">Advanced</span></summary>
+      <div class="dsa-lesson-body"><p>Test candidate answers instead of array positions. For minimum feasible speed, slower candidates fail and sufficiently fast candidates succeed. Prove this monotonic property before discarding half the answer range.</p><p>Keep bounds containing the first feasible answer. Test their midpoint; lower the upper bound on success, or move lower above midpoint on failure. Establish a feasible upper bound and handle impossible inputs. The predicate may scan unsorted data.</p>
+        <h4>When to use it</h4><ul><li>Minimize a feasible speed, capacity, maximum cost, or deadline.</li><li>A yes/no check is easier than directly constructing the optimum.</li><li>Feasibility is monotonic across a bounded answer range.</li></ul>
+        <figure class="dsa-visual"><figcaption>Find a minimum processing speed</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>Pile sizes [4, 7, 9], at most 6 hours; one pile per hour, speed k items/hour. Search inclusive bounds [1,9].</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Test speed 5</strong><p>Hours = ceil(4/5) + ceil(7/5) + ceil(9/5) = 1+2+2 = 5. Feasible, so upper becomes 5.</p></li><li data-dsa-step><strong>Test speed 3</strong><p>Bounds [1,5] give midpoint 3. Hours = 2+3+3 = 8, so lower becomes 4.</p></li><li data-dsa-step><strong>Test speed 4</strong><p>Bounds [4,5] give midpoint 4. Hours = 1+2+3 = 6. Upper becomes 4, matching lower.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> Minimum feasible integer speed 4 items/hour.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(n log M)</dd></div><div><dt>Extra space</dt><dd>O(1) extra space</dd></div></dl>
+        <p>For scanning n piles per test over speeds 1 through maximum pile size M, with feasible input and constant-size arithmetic.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Binary search is invalid if feasibility can switch back and forth; also check ceiling arithmetic and bound progress.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/koko-eating-bananas/" target="_blank" rel="noopener noreferrer">Koko Eating Bananas <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li><li><a href="https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/" target="_blank" rel="noopener noreferrer">Capacity To Ship Packages Within D Days <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#binary-search-answer">Link to lesson</a><a href="#backtracking">Next · Backtracking ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="backtracking" data-dsa-level="intermediate">
+      <summary><span class="dsa-lesson-label"><strong>Backtracking</strong><span>Explore choices systematically, undoing temporary state before trying a different branch.</span></span><span class="dsa-level dsa-intermediate">Intermediate</span></summary>
+      <div class="dsa-lesson-body"><p>Backtracking builds a partial solution, chooses a legal extension, explores it, then undoes that choice. Define the current state, available choices, stopping rule, and restoration rule. To enumerate subsets, a start position ensures that each later choice uses a later input index, avoiding reordered duplicates for distinct values.</p><p>Save copies of mutable paths so undoing choices cannot corrupt earlier answers. Prune only when a proof excludes useful completions. Enumerating all subsets has exponential output; repeated input values also require duplicate-handling rules.</p>
+        <h4>When to use it</h4><ul><li>Enumerate subsets, combinations, permutations, or constrained arrangements.</li><li>Partial choices can be extended and later restored.</li><li>The search space is manageable or safely prunable.</li></ul>
+        <figure class="dsa-visual"><figcaption>Enumerate subsets of two distinct values</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>Values [2,5]; use a start-index depth-first traversal that records each current path.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Record the empty path</strong><p>Start with []. Save a copy as the first subset.</p></li><li data-dsa-step><strong>Choose 2</strong><p>Path becomes [2]. Save it and explore choices after index 0.</p></li><li data-dsa-step><strong>Extend with 5 and restore</strong><p>Save [2,5], then undo 5 and undo 2 after that branch finishes.</p></li><li data-dsa-step><strong>Choose 5 from the root</strong><p>Save [5], then undo it. No root choices remain.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> Subsets in this traversal order: [[], [2], [2,5], [5]].</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(n × 2^n)</dd></div><div><dt>Extra space</dt><dd>O(n) auxiliary; O(n × 2^n) output</dd></div></dl>
+        <p>For materializing every subset of n distinct values. Copying saved paths contributes to the output-size cost.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Forgetting to undo a choice or saving the same mutable path reference makes sibling branches interfere.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/subsets/" target="_blank" rel="noopener noreferrer">Subsets <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li><li><a href="https://leetcode.com/problems/combination-sum/" target="_blank" rel="noopener noreferrer">Combination Sum <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#backtracking">Link to lesson</a><a href="#greedy">Next · Greedy choices and their proof ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="greedy" data-dsa-level="intermediate">
+      <summary><span class="dsa-lesson-label"><strong>Greedy choices and their proof</strong><span>Commit to a local choice only when a proof shows it preserves an optimal completion.</span></span><span class="dsa-level dsa-intermediate">Intermediate</span></summary>
+      <div class="dsa-lesson-body"><p>Greedy commits without exploring every alternative. To maximize compatible meetings, choose the earliest finish. The exchange proof replaces an optimal schedule’s first meeting with this choice without blocking any later meeting; repeat on the remainder.</p><p>Recognition is a hint, not proof. Use an exchange argument or a stays-ahead invariant. Weighted meetings can invalidate this rule and require dynamic programming. Other greedy problems, including reachability, need their own justification.</p>
+        <h4>When to use it</h4><ul><li>A local choice can be exchanged into an optimum safely.</li><li>A maintained frontier dominates all weaker alternatives.</li><li>The objective and constraints match a proven greedy rule.</li></ul>
+        <figure class="dsa-visual"><figcaption>Schedule the most compatible meetings</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>Meetings [1,4], [2,3], [3,5], [5,7]; an end may equal the next start.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Sort by finish and choose</strong><p>Finish order starts with [2,3]. Select it, making the current end 3.</p></li><li data-dsa-step><strong>Skip the overlapping meeting</strong><p>[1,4] starts before 3, so it cannot follow the selected meeting.</p></li><li data-dsa-step><strong>Choose [3,5]</strong><p>Its start equals the current end, so select it and advance end to 5.</p></li><li data-dsa-step><strong>Choose [5,7]</strong><p>It also fits at the boundary. Three meetings have now been selected.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> Maximum count 3: [2,3], [3,5], [5,7].</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(n log n)</dd></div><div><dt>Extra space</dt><dd>O(n) including selected output</dd></div></dl>
+        <p>For earliest-finish sorting plus a linear scan. Sorting workspace is implementation-dependent; count-only output can use less space.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> A rule that looks good on one example is not proof; earliest finish does not generally maximize total meeting weight.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/jump-game/" target="_blank" rel="noopener noreferrer">Jump Game <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li><li><a href="https://leetcode.com/problems/non-overlapping-intervals/" target="_blank" rel="noopener noreferrer">Non-overlapping Intervals <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#greedy">Link to lesson</a><a href="#dynamic-programming">Next · Dynamic programming ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="dynamic-programming" data-dsa-level="intermediate">
+      <summary><span class="dsa-lesson-label"><strong>Dynamic programming</strong><span>Define reusable subproblem states and combine their answers instead of recomputing the same work.</span></span><span class="dsa-level dsa-intermediate">Intermediate</span></summary>
+      <div class="dsa-lesson-body"><p>DP stores overlapping subproblem answers. Define each state, transition, base case, and evaluation order. For climbing one or two steps, ways[i] counts routes to i. The final move comes from i−1 or i−2, so their disjoint counts add.</p><p>Top-down memoization evaluates states through recursion; bottom-up tabulation follows dependencies explicitly. Compress memory only after identifying required earlier states. Unlike greedy, DP can combine alternatives without proving one immediate choice always safe. Count states and transition work for complexity.</p>
+        <h4>When to use it</h4><ul><li>Different decision paths repeatedly reach the same subproblem.</li><li>A state captures all information needed for future decisions.</li><li>You can express transitions with valid base cases and dependencies.</li></ul>
+        <figure class="dsa-visual"><figcaption>Count routes to step five</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>n = 5; each move climbs one or two steps. Base counts: ways[0] = 1 and ways[1] = 1.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Compute step 2</strong><p>ways[2] = ways[1] + ways[0] = 1+1 = 2.</p></li><li data-dsa-step><strong>Compute step 3</strong><p>ways[3] = 2+1 = 3. Only the latest two counts are needed.</p></li><li data-dsa-step><strong>Compute step 4</strong><p>ways[4] = 3+2 = 5. Advance the rolling pair.</p></li><li data-dsa-step><strong>Compute step 5</strong><p>ways[5] = 5+3 = 8. Return the final count.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> Eight distinct routes to step five.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(n)</dd></div><div><dt>Extra space</dt><dd>O(1) extra machine words</dd></div></dl>
+        <p>For the rolling-count algorithm when counts fit the arithmetic model. Exact arbitrarily large counts increase bit-storage and arithmetic costs.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Choosing a recurrence before defining the state often causes double counting, missing cases, or incorrect base values.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/climbing-stairs/" target="_blank" rel="noopener noreferrer">Climbing Stairs <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li><li><a href="https://leetcode.com/problems/house-robber/" target="_blank" rel="noopener noreferrer">House Robber <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#dynamic-programming">Link to lesson</a><a href="#kadane">Next · Kadane’s algorithm ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="kadane" data-dsa-level="intermediate">
+      <summary><span class="dsa-lesson-label"><strong>Kadane’s algorithm</strong><span>Find the largest sum among contiguous blocks in one scan.</span></span><span class="dsa-level dsa-intermediate">Intermediate</span></summary>
+      <div class="dsa-lesson-body"><p>At each index, keep the best sum of a block ending exactly there. For the new number x, either extend the previous block with x or start a fresh block at x. The larger choice is the new ending sum.</p><p>The ending sum may shrink. Store a separate best sum for the entire scan so an earlier good block is remembered. If the block must contain at least one item, initialize both sums with the first item so all-negative input works.</p>
+        <h4>When to use it</h4><ul><li>Find the highest total over a contiguous interval.</li><li>Track a best streak when positive and negative contributions are mixed.</li></ul>
+        <figure class="dsa-visual"><figcaption>Choose to extend or restart</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>values = [-4, 3, -1, 5]</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Start with -4</strong><p>Ending = -4. Best overall = -4.</p></li><li data-dsa-step><strong>Read 3 and restart</strong><p>Starting at 3 beats extending -4 + 3. Ending = 3 and best = 3.</p></li><li data-dsa-step><strong>Read -1 and extend</strong><p>3 + (-1) = 2 beats starting at -1. Ending = 2; best stays 3.</p></li><li data-dsa-step><strong>Read 5 and extend</strong><p>2 + 5 = 7 beats starting at 5. Ending and best both become 7.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> The block [3, -1, 5] has the largest sum, 7.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(n)</dd></div><div><dt>Extra space</dt><dd>O(1)</dd></div></dl>
+        <p>The scan keeps two numeric totals for n elements. Tracking the start and end also takes constant extra space.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Starting best at zero returns an empty block for all-negative input. Only allow that when the problem says an empty block is valid.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/maximum-subarray/" target="_blank" rel="noopener noreferrer">Maximum Subarray <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li><li><a href="https://leetcode.com/problems/maximum-sum-circular-subarray/" target="_blank" rel="noopener noreferrer">Maximum Sum Circular Subarray <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#kadane">Link to lesson</a><a href="#grid-dp">Next · Grid dynamic programming ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="grid-dp" data-dsa-level="intermediate">
+      <summary><span class="dsa-lesson-label"><strong>Grid dynamic programming</strong><span>Fill a table where each cell builds on already solved neighbors.</span></span><span class="dsa-level dsa-intermediate">Intermediate</span></summary>
+      <div class="dsa-lesson-body"><p>Dynamic programming (DP) stores answers to smaller versions of a problem. In a grid path problem with only right and down moves, a cell can get paths from the cell above and the cell to its left. Name the state precisely: here it means the number of paths ending at this cell.</p><p>Fill cells in an order that respects their dependencies. A row-by-row scan works here because both neighbors have been computed. For blocked cells, the count is zero. If moves can go in all directions and revisit cells, this simple table order no longer works.</p>
+        <h4>When to use it</h4><ul><li>Count paths on a grid with a fixed move direction.</li><li>Accumulate a minimum cost when each move goes right or down.</li></ul>
+        <figure class="dsa-visual"><figcaption>Count paths to the far corner</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>2 rows, 3 columns. Start at the upper-left cell and move only right or down.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Set the first row</strong><p>There is one path to each top-row cell, giving [1, 1, 1].</p></li><li data-dsa-step><strong>Set the first column</strong><p>There is one path to the bottom-left cell: go down from the start.</p></li><li data-dsa-step><strong>Fill the bottom row</strong><p>The middle count is 1 + 1 = 2. The rightmost count is 1 + 2 = 3.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> The bottom row is [1, 2, 3]. There are 3 paths to the bottom-right cell.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(R × C)</dd></div><div><dt>Extra space</dt><dd>O(C)</dd></div></dl>
+        <p>Keep just one row of C values, updating left to right. A full table uses O(R × C) space and can be easier to trace.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> For a blocked cell in a one-row table, reset its count to zero. Otherwise an older count can mistakenly travel through the obstacle.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/unique-paths/" target="_blank" rel="noopener noreferrer">Unique Paths <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li><li><a href="https://leetcode.com/problems/unique-paths-ii/" target="_blank" rel="noopener noreferrer">Unique Paths II <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li><li><a href="https://leetcode.com/problems/minimum-path-sum/" target="_blank" rel="noopener noreferrer">Minimum Path Sum <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#grid-dp">Link to lesson</a><a href="#bit-manipulation">Next · Bit manipulation ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="bit-manipulation" data-dsa-level="basic">
+      <summary><span class="dsa-lesson-label"><strong>Bit manipulation</strong><span>Use binary representation and proven bit identities for flags, masks, parity, and compact state.</span></span><span class="dsa-level dsa-basic">Basic</span></summary>
+      <div class="dsa-lesson-body"><p>Bit operations work on individual binary digits. AND can test a mask, OR can set its bits, XOR can toggle them, and shifts move positions. For the paired-values problem, x XOR x equals zero and x XOR zero equals x. Associativity and commutativity let paired values cancel regardless of their positions.</p><p>Cancellation requires exactly one value appearing once while all others appear twice. Other frequency patterns need different reasoning. Check integer width, signedness, and language shift rules. Bit tricks still need correctness proofs and a complexity model.</p>
+        <h4>When to use it</h4><ul><li>The problem gives pairing or parity information.</li><li>A small set of flags can be represented by a mask.</li><li>Binary identities simplify state transitions or counting.</li></ul>
+        <figure class="dsa-visual"><figcaption>Cancel pairs with XOR</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>Values [7,3,7,5,3]; accumulator starts at zero. Shown values fit three binary bits.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Read the first 7</strong><p>0 XOR 7 = 7, binary 111.</p></li><li data-dsa-step><strong>Read 3</strong><p>7 XOR 3 = 4, binary 100.</p></li><li data-dsa-step><strong>Read the second 7</strong><p>4 XOR 7 = 3, binary 011.</p></li><li data-dsa-step><strong>Read 5</strong><p>3 XOR 5 = 6, binary 110.</p></li><li data-dsa-step><strong>Read the second 3</strong><p>6 XOR 3 = 5. The paired values have cancelled.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> The single unpaired value is 5.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(n)</dd></div><div><dt>Extra space</dt><dd>O(1) extra words</dd></div></dl>
+        <p>For this XOR scan over fixed-width integers. Arbitrary-width integers require accounting for operand bit length.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Applying XOR cancellation when several values have odd counts returns their XOR, not necessarily any one desired value.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/single-number/" target="_blank" rel="noopener noreferrer">Single Number <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li><li><a href="https://leetcode.com/problems/counting-bits/" target="_blank" rel="noopener noreferrer">Counting Bits <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#bit-manipulation">Link to lesson</a><a href="#trees">Next · Trees and traversal ↓</a></div>
+      </div></details></section><section id="trees-and-graphs" class="dsa-stage" aria-labelledby="trees-and-graphs-title"><h2 id="trees-and-graphs-title">Trees and graphs</h2><p>Practise following links, exploring neighbors, and representing dependencies.</p><details class="dsa-lesson" id="trees" data-dsa-level="basic">
+      <summary><span class="dsa-lesson-label"><strong>Trees and traversal</strong><span>Represent a hierarchy and visit its nodes in a deliberately chosen order.</span></span><span class="dsa-level dsa-basic">Basic</span></summary>
+      <div class="dsa-lesson-body"><p>A tree is a connected graph without cycles. A nonempty tree with n nodes has n - 1 edges and exactly one simple path between any two nodes. Choosing a root gives parent, child, ancestor, and subtree relationships. A binary tree permits at most two children per node; it does not automatically keep values sorted.</p><p>Preorder visits node, left subtree, then right subtree. Inorder visits left, node, then right; postorder visits children before their parent. Choose the order from the dependency: deleting a subtree&#x27;s resources may need children first. Define whether depth counts edges or nodes. Empty trees, one-sided trees, and missing children should be explicit cases rather than special assumptions hidden in traversal code.</p>
+        <h4>When to use it</h4><ul><li>Represent parent-child structure or nested expressions.</li><li>Compute subtree information from child results.</li><li>Visit every record without assuming sorted values.</li></ul>
+        <figure class="dsa-visual"><figcaption>Preorder through four nodes</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>Root 1 has children 2 and 3; node 2 has left child 4. Visit left before right.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Visit 1</strong><p>Output [1]. The next subtree is rooted at 2; subtree 3 waits.</p></li><li data-dsa-step><strong>Visit 2</strong><p>Output [1, 2]. Descend to node 4 before returning to the root.</p></li><li data-dsa-step><strong>Visit 4</strong><p>Output [1, 2, 4]. This leaf has no children; finish subtree 2.</p></li><li data-dsa-step><strong>Visit 3</strong><p>Return through node 1 and visit its right child. Output [1, 2, 4, 3].</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> Preorder is [1, 2, 4, 3]. The longest root-to-leaf path has 2 edges or 3 nodes, depending on the stated convention.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(n) for a full traversal.</dd></div><div><dt>Extra space</dt><dd>O(h) auxiliary stack for depth-first traversal; O(n) if retaining all output.</dd></div></dl>
+        <p>h is the tree height. A chain has h = O(n); a balanced tree has h = O(log n). Tree storage itself is O(n).</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Assuming every binary tree is a binary search tree, or ignoring recursion limits on a long chain.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/maximum-depth-of-binary-tree/" target="_blank" rel="noopener noreferrer">Maximum Depth of Binary Tree <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li><li><a href="https://leetcode.com/problems/binary-tree-inorder-traversal/" target="_blank" rel="noopener noreferrer">Binary Tree Inorder Traversal <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#trees">Link to lesson</a><a href="#binary-search-trees">Next · Binary search trees ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="binary-search-trees" data-dsa-level="intermediate">
+      <summary><span class="dsa-lesson-label"><strong>Binary search trees</strong><span>Use a whole-subtree ordering rule to search, insert, and reason about sorted data.</span></span><span class="dsa-level dsa-intermediate">Intermediate</span></summary>
+      <div class="dsa-lesson-body"><p>A binary search tree, or BST, orders keys: under a strict unique-key rule, every key in a node&#x27;s left subtree is smaller and every key in its right subtree is larger. The condition concerns entire subtrees, not just immediate children. If duplicates are allowed, define a consistent representation, such as a count at each key.</p><p>Searching compares a target and follows only the possible subtree. Inorder traversal produces sorted keys under the chosen rule. Operation cost depends on height, so a plain BST can become a chain after sorted insertions. Balanced variants maintain logarithmic height with additional work. Validate a BST using inherited bounds or an inorder condition; checking only each node&#x27;s two children misses violations caused by an ancestor.</p>
+        <h4>When to use it</h4><ul><li>Maintain ordered keys with predecessor or successor operations.</li><li>Answer range or rank queries with suitable augmentation.</li><li>Use an ordered structure while accounting for balance.</li></ul>
+        <figure class="dsa-visual"><figcaption>Insert into an initially empty BST</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>Insert unique keys [5, 3, 7, 4] in that order into a plain BST.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Insert 5</strong><p>Tree root is 5. Its left and right links are empty.</p></li><li data-dsa-step><strong>Insert 3</strong><p>3 &lt; 5, so 3 becomes the left child of 5.</p></li><li data-dsa-step><strong>Insert 7</strong><p>7 &gt; 5, so 7 becomes the right child of 5.</p></li><li data-dsa-step><strong>Insert 4</strong><p>4 &lt; 5 but 4 &gt; 3. Attach 4 as node 3&#x27;s right child.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> Inorder traversal is [3, 4, 5, 7]. Searching for 4 compares 5, then 3, then 4.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>Search, insert, and delete: O(h); O(log n) when height is balanced, O(n) in the worst plain-tree case.</dd></div><div><dt>Extra space</dt><dd>O(n) tree storage; O(h) recursive operation stack, or O(1) extra for an ordinary iterative search.</dd></div></dl>
+        <p>Do not claim logarithmic operations without a balance assumption. A full inorder traversal remains O(n).</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Validating only parent-child comparisons or treating arbitrary insertion order as a guarantee of balance.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/validate-binary-search-tree/" target="_blank" rel="noopener noreferrer">Validate Binary Search Tree <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li><li><a href="https://leetcode.com/problems/kth-smallest-element-in-a-bst/" target="_blank" rel="noopener noreferrer">Kth Smallest Element in a BST <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#binary-search-trees">Link to lesson</a><a href="#tries">Next · Tries and prefix lookup ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="tries" data-dsa-level="intermediate">
+      <summary><span class="dsa-lesson-label"><strong>Tries and prefix lookup</strong><span>Share string prefixes while keeping complete-word membership separate from prefix existence.</span></span><span class="dsa-level dsa-intermediate">Intermediate</span></summary>
+      <div class="dsa-lesson-body"><p>A trie stores strings along character-labelled paths from a root. Words with the same prefix reuse those path nodes. A terminal marker records where a complete word ends. Reaching a node proves a prefix exists, but does not prove that the prefix itself was inserted as a word.</p><p>Insertion and ordinary exact or prefix lookup inspect one character at a time. Their cost depends on string length and child-lookup representation, not just the number of stored words. Fixed child arrays can be fast but memory-heavy; maps store sparse branches. Autocomplete must also visit and return the matching suffixes. Define case and character normalization consistently. Wildcard search can explore many branches, so its cost differs from a single exact path.</p>
+        <h4>When to use it</h4><ul><li>Answer repeated prefix-membership queries.</li><li>Build dictionary autocomplete or structured word lookup.</li><li>Share many common prefixes instead of copying each prefix.</li></ul>
+        <figure class="dsa-visual"><figcaption>A prefix is not necessarily a word</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>Insert &#x27;car&#x27; and &#x27;cat&#x27;, then query exact word &#x27;ca&#x27; and prefix &#x27;ca&#x27;.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Insert car</strong><p>Create root -&gt; c -&gt; a -&gt; r and mark r as a word end.</p></li><li data-dsa-step><strong>Insert cat</strong><p>Reuse c -&gt; a, create sibling child t, and mark t as a word end.</p></li><li data-dsa-step><strong>Search ca</strong><p>The path reaches a, but a is not terminal. Exact membership is false.</p></li><li data-dsa-step><strong>Check prefix ca</strong><p>The same path exists, so the prefix query returns true.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> Stored words are car and cat. startsWith(&#x27;ca&#x27;) is true while search(&#x27;ca&#x27;) is false.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(L) per ordinary insert, exact lookup, or prefix check with constant-time child access.</dd></div><div><dt>Extra space</dt><dd>O(S) nodes for S total inserted characters with a fixed alphabet; iterative exact lookup needs O(1) extra space.</dd></div></dl>
+        <p>Hash-map child access gives an expected-time bound. Returning suggestions adds traversal and output cost; wildcard branching is not covered by the O(L) exact-lookup bound.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Forgetting terminal markers or claiming that wildcard search and listing all completions always take O(L).</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/implement-trie-prefix-tree/" target="_blank" rel="noopener noreferrer">Implement Trie (Prefix Tree) <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li><li><a href="https://leetcode.com/problems/design-add-and-search-words-data-structure/" target="_blank" rel="noopener noreferrer">Design Add and Search Words Data Structure <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#tries">Link to lesson</a><a href="#bfs">Next · Breadth-first search ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="bfs" data-dsa-level="basic">
+      <summary><span class="dsa-lesson-label"><strong>Breadth-first search</strong><span>Explore increasing edge distance using a queue and mark discoveries before enqueueing them.</span></span><span class="dsa-level dsa-basic">Basic</span></summary>
+      <div class="dsa-lesson-body"><p>Breadth-first search, or BFS, explores a graph in layers from a starting vertex. A first-in, first-out queue holds discovered vertices waiting to be processed. Mark a vertex when enqueueing it so several neighbors do not repeatedly add it. In an unweighted graph, first discovery gives the minimum number of edges from the source.</p><p>This shortest-path guarantee relies on equal edge costs; ordinary BFS does not minimize arbitrary weighted costs. Multi-source BFS starts all sources at distance zero. For a disconnected graph, one source reaches only its component; repeat from unvisited vertices when the task needs every component. In grids, define allowed moves and blocked cells before counting layers. Keep the graph unchanged unless in-place marking is permitted by the problem.</p>
+        <h4>When to use it</h4><ul><li>Find minimum hop count in an unweighted graph.</li><li>Process tree levels or simultaneous spreading steps.</li><li>Find nearest-source distance with several initial sources.</li></ul>
+        <figure class="dsa-visual"><figcaption>Two paths discover the same vertex</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>Undirected edges A-B, A-C, B-D, C-D. Start at A; inspect B before C.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Queue [A]</strong><p>Mark A discovered with distance 0; no other vertex has a distance yet.</p></li><li data-dsa-step><strong>Queue [B, C]</strong><p>Remove A. Discover B and C with distance 1 and enqueue each once.</p></li><li data-dsa-step><strong>Queue [C, D]</strong><p>Remove B. Discover D with distance 2 and mark it before enqueueing.</p></li><li data-dsa-step><strong>Queue [D]</strong><p>Remove C. D is already discovered, so do not add another copy.</p></li><li data-dsa-step><strong>Queue []</strong><p>Remove D. All of its neighbors are discovered; traversal finishes.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> Distances are A=0, B=1, C=1, D=2. Either two-edge route to D is shortest.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(V + E) over an adjacency-list traversal; O(V squared) with a full adjacency matrix scan.</dd></div><div><dt>Extra space</dt><dd>O(V) auxiliary queue, visited, and distance state; adjacency-list graph storage is O(V + E).</dd></div></dl>
+        <p>For a tree, E = V - 1, so traversal is O(V). A tree&#x27;s queue can grow to its maximum layer width.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Marking only when removing from the queue, or using ordinary BFS for unequal edge weights.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/binary-tree-level-order-traversal/" target="_blank" rel="noopener noreferrer">Binary Tree Level Order Traversal <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li><li><a href="https://leetcode.com/problems/rotting-oranges/" target="_blank" rel="noopener noreferrer">Rotting Oranges <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#bfs">Link to lesson</a><a href="#dfs">Next · Depth-first search ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="dfs" data-dsa-level="basic">
+      <summary><span class="dsa-lesson-label"><strong>Depth-first search</strong><span>Follow one branch before returning, using recursion or an explicit stack.</span></span><span class="dsa-level dsa-basic">Basic</span></summary>
+      <div class="dsa-lesson-body"><p>Depth-first search, or DFS, follows a branch as far as it can, then returns to explore alternatives. Recursion stores the current path on the call stack; an explicit stack can implement the same idea. Mark graph vertices to avoid revisiting cycles. Traversal order depends on neighbor order and the stack implementation, so state it when explaining an example.</p><p>DFS is useful for reachability, components, subtree calculations, and ordering-related algorithms. It does not generally find the fewest-edge path. A directed-cycle check needs more than a single visited flag: distinguish active-path vertices from completed vertices. In undirected cycle detection, account for the parent edge appropriately. Deep chains can exceed recursion limits, and one starting vertex does not cover disconnected components automatically.</p>
+        <h4>When to use it</h4><ul><li>Explore reachability or connected components.</li><li>Compute information after a child subtree completes.</li><li>Track active paths for cycle or backtracking reasoning.</li></ul>
+        <figure class="dsa-visual"><figcaption>Visit a shared destination only once</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>Directed adjacency: A:[B,C], B:[D], C:[D], D:[]. Recursive DFS explores listed neighbors in order.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Enter A</strong><p>Visited order [A]; active call path [A]. Select B next.</p></li><li data-dsa-step><strong>Enter B</strong><p>Visited order [A, B]; active path [A, B]. Follow B -&gt; D.</p></li><li data-dsa-step><strong>Enter D</strong><p>Visited order [A, B, D]. D has no outgoing edge; return through B to A.</p></li><li data-dsa-step><strong>Enter C</strong><p>Visited order [A, B, D, C]. D is already visited, so finish C without another D visit.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> Discovery order is [A, B, D, C]. C -&gt; D is a shared edge, not evidence of a directed cycle here.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(V + E) with adjacency lists, including a full component scan when required.</dd></div><div><dt>Extra space</dt><dd>O(V) auxiliary visited and worst-case stack state; adjacency-list storage adds O(V + E).</dd></div></dl>
+        <p>On a tree without a visited set, traversal stack is O(h), but h can equal n for a chain. Recursive and iterative implementations still require stack capacity.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Treating every edge to a visited vertex as a directed cycle, or expecting DFS to guarantee a shortest path.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/number-of-islands/" target="_blank" rel="noopener noreferrer">Number of Islands <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li><li><a href="https://leetcode.com/problems/keys-and-rooms/" target="_blank" rel="noopener noreferrer">Keys and Rooms <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#dfs">Link to lesson</a><a href="#topological-sort">Next · Topological sorting ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="topological-sort" data-dsa-level="intermediate">
+      <summary><span class="dsa-lesson-label"><strong>Topological sorting</strong><span>Order directed dependencies so every prerequisite precedes the work that needs it.</span></span><span class="dsa-level dsa-intermediate">Intermediate</span></summary>
+      <div class="dsa-lesson-body"><p>A topological order places every directed edge u -&gt; v with u before v. Such an order exists exactly when the directed graph has no directed cycle. Disconnected vertices are still part of the order, and several valid answers may exist. The algorithm does not produce a numeric sort or a shortest path.</p><p>Kahn&#x27;s algorithm counts incoming edges, queues every zero-indegree vertex, and removes those vertices one by one. Removing a vertex decreases its outgoing neighbors&#x27; counts. A neighbor becomes eligible only when its remaining count reaches zero. If fewer than V vertices are removed, a cycle prevents a complete order. A DFS alternative uses reverse finishing order with explicit directed-cycle detection; reversing an arbitrary traversal is insufficient.</p>
+        <h4>When to use it</h4><ul><li>Schedule prerequisites or build dependencies.</li><li>Detect whether directed dependency requirements are feasible.</li><li>Prepare a DAG order for dynamic programming.</li></ul>
+        <figure class="dsa-visual"><figcaption>Two prerequisites unlock one task</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>Edges A -&gt; C, B -&gt; C, C -&gt; D. Initially choose A before B when both are ready.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Ready [A, B]</strong><p>Indegrees: A=0, B=0, C=2, D=1. Output is empty.</p></li><li data-dsa-step><strong>Remove A</strong><p>Output [A]; C falls to indegree 1. Ready queue is [B].</p></li><li data-dsa-step><strong>Remove B</strong><p>Output [A, B]; C falls to zero. Ready queue becomes [C].</p></li><li data-dsa-step><strong>Remove C</strong><p>Output [A, B, C]; D falls to zero. Ready queue becomes [D].</p></li><li data-dsa-step><strong>Remove D</strong><p>Output [A, B, C, D]; four of four vertices were removed, so the order is complete.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> [A, B, C, D] is valid, as is [B, A, C, D]. Adding D -&gt; C would create a cycle and prevent completion.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(V + E) with adjacency lists and a FIFO ready queue.</dd></div><div><dt>Extra space</dt><dd>O(V) extra for indegrees, queue, and output; graph storage is O(V + E).</dd></div></dl>
+        <p>Using a heap to choose the smallest ready key adds ordering overhead, commonly O(E + V log V). Include isolated vertices in V.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Reversing prerequisite edges or returning a partial order without checking that all vertices were processed.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/course-schedule/" target="_blank" rel="noopener noreferrer">Course Schedule <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li><li><a href="https://leetcode.com/problems/course-schedule-ii/" target="_blank" rel="noopener noreferrer">Course Schedule II <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#topological-sort">Link to lesson</a><a href="#union-find">Next · Union-find and connectivity ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="union-find" data-dsa-level="intermediate">
+      <summary><span class="dsa-lesson-label"><strong>Union-find and connectivity</strong><span>Maintain disjoint components as connections are added, using representatives instead of repeated full traversals.</span></span><span class="dsa-level dsa-intermediate">Intermediate</span></summary>
+      <div class="dsa-lesson-body"><p>Union-find, also called disjoint set union, stores groups that do not overlap. find returns a component representative; union merges two components. If two endpoints already have the same representative, adding an undirected edge between them would create a cycle. A representative is an implementation identity, not necessarily a meaningful smallest element.</p><p>Path compression shortens parent chains during find. Union by size or rank avoids attaching a large tree beneath a small one. Together they give a very small amortized operation cost across a sequence, not a literal constant worst-case guarantee for every call. Initialize every vertex, including isolated ones. Ordinary union-find supports growing connectivity; it does not directly support arbitrary edge deletion, directed reachability, or reconstructing a shortest route.</p>
+        <h4>When to use it</h4><ul><li>Answer repeated connectivity queries while adding edges.</li><li>Detect redundant edges in an undirected graph.</li><li>Check component membership during Kruskal&#x27;s algorithm.</li></ul>
+        <figure class="dsa-visual"><figcaption>Four components become one</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>Vertices 0,1,2,3. Apply union(0,1), union(2,3), then union(1,3).</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Four separate sets</strong><p>Components are {0}, {1}, {2}, {3}; component count is 4.</p></li><li data-dsa-step><strong>Merge 0 and 1</strong><p>Components become {0,1}, {2}, {3}; count falls to 3.</p></li><li data-dsa-step><strong>Merge 2 and 3</strong><p>Components become {0,1}, {2,3}; count falls to 2.</p></li><li data-dsa-step><strong>Merge 1 and 3</strong><p>Their representatives differ, so merge the two sets into {0,1,2,3}; count becomes 1.</p></li><li data-dsa-step><strong>Check 0 and 2</strong><p>find(0) equals find(2). They are connected; another union between them would not reduce the count.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> All four vertices belong to one component. The displayed sets do not prescribe a particular internal parent tree.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(n) initialization; amortized O(alpha(n)) per find or union with path compression and union by size/rank.</dd></div><div><dt>Extra space</dt><dd>O(n) for parent and size/rank arrays.</dd></div></dl>
+        <p>alpha is the very slowly growing inverse Ackermann function. Without the stated optimizations, these operation bounds do not follow.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Calling amortized complexity a per-call constant guarantee, or assuming ordinary union-find handles deletions and directed paths.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/redundant-connection/" target="_blank" rel="noopener noreferrer">Redundant Connection <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li><li><a href="https://leetcode.com/problems/number-of-provinces/" target="_blank" rel="noopener noreferrer">Number of Provinces <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#union-find">Link to lesson</a><a href="#shortest-paths">Next · Shortest paths and weight restrictions ↓</a></div>
+      </div></details></section><section id="advanced" class="dsa-stage" aria-labelledby="advanced-title"><h2 id="advanced-title">Advanced techniques</h2><p>Combine earlier ideas to find optimal routes, maintain ranges, and search efficiently.</p><details class="dsa-lesson" id="shortest-paths" data-dsa-level="advanced">
+      <summary><span class="dsa-lesson-label"><strong>Shortest paths and weight restrictions</strong><span>Choose the algorithm from edge weights, reachability, and any extra constraints on the path.</span></span><span class="dsa-level dsa-advanced">Advanced</span></summary>
+      <div class="dsa-lesson-body"><p>A shortest path minimizes total edge cost. BFS handles equal-cost edges. Dijkstra repeatedly settles the smallest tentative distance and requires nonnegative edge weights for its ordinary correctness guarantee. Zero weights are allowed. A negative edge can invalidate the settling argument even when the graph has no negative cycle.</p><p>Bellman-Ford repeatedly relaxes edges and supports negative weights. After V - 1 rounds, a further reachable improvement identifies a reachable negative cycle; distances on or reachable from that cycle have no finite minimum. An unreachable negative cycle does not affect the chosen source. Use safe numeric bounds and never add a weight to an unreachable infinity marker. Extra restrictions, such as a maximum stop count, can require additional state rather than one distance per vertex.</p>
+        <h4>When to use it</h4><ul><li>Minimize distance, time, or another additive edge cost.</li><li>Select BFS, Dijkstra, or Bellman-Ford from weight assumptions.</li><li>Model additional path constraints explicitly.</li></ul>
+        <figure class="dsa-visual"><figcaption>A negative edge improves an earlier route</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>Directed edges A-&gt;B:4, A-&gt;C:5, C-&gt;B:-3, B-&gt;D:2. Bellman-Ford uses each previous round&#x27;s distances for the next round.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Initial distances</strong><p>A=0; B,C,D are unreachable. No edges have contributed yet.</p></li><li data-dsa-step><strong>After one round</strong><p>A=0, B=4, C=5, D=unreachable. These paths use at most one edge.</p></li><li data-dsa-step><strong>After two rounds</strong><p>C-&gt;B improves B to 2; the previous B=4 also reaches D at 6. Distances are [0,2,5,6].</p></li><li data-dsa-step><strong>After three rounds</strong><p>The improved B=2 reaches D at 4. Distances are [0,2,5,4].</p></li><li data-dsa-step><strong>Extra cycle check</strong><p>No reachable edge improves a distance. This example has no reachable negative cycle.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> A-&gt;C-&gt;B-&gt;D costs 5-3+2=4. Ordinary Dijkstra must not be used with this negative edge.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>BFS O(V+E); indexed-binary-heap Dijkstra O((V+E) log V); Bellman-Ford O(VE).</dd></div><div><dt>Extra space</dt><dd>O(V) auxiliary distances and indexed heap or round arrays; graph storage adds O(V+E).</dd></div></dl>
+        <p>The example uses synchronous Bellman-Ford rounds for visible states. In-place relaxation can improve earlier within a round; lazy-heap Dijkstra has different heap bounds.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Applying Dijkstra to negative weights, treating unreachable vertices as zero distance, or ignoring the state needed for a stop limit.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/network-delay-time/" target="_blank" rel="noopener noreferrer">Network Delay Time <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li><li><a href="https://leetcode.com/problems/cheapest-flights-within-k-stops/" target="_blank" rel="noopener noreferrer">Cheapest Flights Within K Stops <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#shortest-paths">Link to lesson</a><a href="#minimum-spanning-tree">Next · Minimum spanning trees ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="minimum-spanning-tree" data-dsa-level="advanced">
+      <summary><span class="dsa-lesson-label"><strong>Minimum spanning trees</strong><span>Connect an undirected weighted graph at minimum total edge cost without creating cycles.</span></span><span class="dsa-level dsa-advanced">Advanced</span></summary>
+      <div class="dsa-lesson-body"><p>A spanning tree connects all vertices of a connected undirected graph without cycles. A minimum spanning tree, or MST, minimizes the sum of its selected edge weights. It has V - 1 edges for a nonempty connected graph. This minimizes the network&#x27;s total connection cost, not each source-to-destination route; it differs from a shortest-path tree.</p><p>Kruskal sorts edges by weight and uses union-find to accept an edge only when its endpoints are in different components. Prim grows one connected tree by choosing a cheapest crossing edge. Negative edge weights are allowed, and equal weights can produce several correct MSTs. A disconnected graph has no single spanning tree; a full Kruskal scan instead yields a minimum spanning forest. Directed minimum-connection problems require different algorithms and contracts.</p>
+        <h4>When to use it</h4><ul><li>Minimize the total cost of connecting every vertex.</li><li>Choose links for a fictional undirected network.</li><li>Combine greedy edge selection with connectivity checks.</li></ul>
+        <figure class="dsa-visual"><figcaption>Kruskal skips a cheaper cycle edge</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>Undirected edges AB:1, BC:2, AC:3, CD:4, BD:5 over vertices A,B,C,D.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Start with no edges</strong><p>Sorted costs are 1,2,3,4,5. Four separate components remain; total cost is 0.</p></li><li data-dsa-step><strong>Take AB:1</strong><p>A and B were separate. Selected {AB}; total is 1.</p></li><li data-dsa-step><strong>Take BC:2</strong><p>C joins the AB component. Selected {AB,BC}; total is 3.</p></li><li data-dsa-step><strong>Skip AC:3</strong><p>A and C are already connected. Adding AC would create a cycle; total stays 3.</p></li><li data-dsa-step><strong>Take CD:4</strong><p>D joins the component. Selected {AB,BC,CD}; total is 7 and all four vertices are connected.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> The MST costs 7 and contains three edges. The next BD edge is unnecessary.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>Kruskal: O(E log E + V) with sorting and optimized union-find. Indexed-heap Prim: O((V+E) log V).</dd></div><div><dt>Extra space</dt><dd>O(V+E) including graph/edge storage and working structures.</dd></div></dl>
+        <p>Kruskal&#x27;s sorting dominates its near-constant amortized connectivity checks. Dense-matrix Prim is an alternative with O(V squared) time.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Reporting a single MST for a disconnected graph, or claiming an MST also gives shortest routes between vertices.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/min-cost-to-connect-all-points/" target="_blank" rel="noopener noreferrer">Min Cost to Connect All Points <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li><li><a href="https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/" target="_blank" rel="noopener noreferrer">Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-hard">Hard</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#minimum-spanning-tree">Link to lesson</a><a href="#range-queries">Next · Range queries: Fenwick and segment trees ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="range-queries" data-dsa-level="advanced">
+      <summary><span class="dsa-lesson-label"><strong>Range queries: Fenwick and segment trees</strong><span>Maintain useful aggregates while choosing a structure that matches the query and update operations.</span></span><span class="dsa-level dsa-advanced">Advanced</span></summary>
+      <div class="dsa-lesson-body"><p>Static prefix sums answer interval sums quickly, but changing a value can invalidate many prefixes. A Fenwick tree, or binary indexed tree, stores partial sums using index-bit relationships. Point additions and prefix sums each take logarithmic time; an interval sum subtracts two prefixes. A point assignment is converted to a delta using the old value.</p><p>A segment tree stores aggregates for nested intervals and combines the pieces covering a query. It supports sums, minima, and other suitable associative operations, while lazy propagation can support selected range updates with compatible composition rules. Both sum structures allow negative array values. However, Fenwick search by cumulative count assumes appropriate monotone prefixes, typically nonnegative frequencies. Do not apply prefix subtraction to arbitrary minimum queries or claim every range operation works unchanged.</p>
+        <h4>When to use it</h4><ul><li>Mix point updates with many interval-sum requests.</li><li>Use segment trees for suitable associative interval aggregates.</li><li>Compare dynamic structures with simpler static prefix sums.</li></ul>
+        <figure class="dsa-visual"><figcaption>One-indexed sum state before and after an update</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>A=[2,1,3,4], using positions 1..4. Query [2,4], assign A[3]=5, then query [2,4] again.</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Build sums</strong><p>Fenwick entries at positions 1..4 are [2,3,3,10]. A segment tree&#x27;s total is 10 and its [3,4] sum is 7.</p></li><li data-dsa-step><strong>Query [2,4]</strong><p>Fenwick prefix(4)-prefix(1)=10-2=8. A segment query also returns 1+3+4=8.</p></li><li data-dsa-step><strong>Assign position 3</strong><p>Delta is 5-3=2. Fenwick positions 3 and 4 become 5 and 12; the segment total becomes 12 and [3,4] becomes 9.</p></li><li data-dsa-step><strong>Query [2,4] again</strong><p>The array is [2,1,5,4]. Prefix difference is 12-2=10, matching the segment-tree answer.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> The interval answer changes from 8 to 10. These are two alternative representations, not a requirement to maintain both.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>Fenwick point-add/prefix-sum and ordinary segment point-update/range-query: O(log n) each. Segment build O(n).</dd></div><div><dt>Extra space</dt><dd>O(n) for either structure; recursive segment operations use O(log n) stack.</dd></div></dl>
+        <p>Assumes constant-time aggregate combination. Fenwick construction is O(n log n) with repeated updates or O(n) with a linear build. Static prefix sums build in O(n) and answer sums in O(1).</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Mixing zero- and one-based indices, applying an assignment as an addition, or assuming negative values preserve cumulative-count search monotonicity.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/range-sum-query-mutable/" target="_blank" rel="noopener noreferrer">Range Sum Query - Mutable <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li><li><a href="https://leetcode.com/problems/count-of-smaller-numbers-after-self/" target="_blank" rel="noopener noreferrer">Count of Smaller Numbers After Self <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-hard">Hard</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#range-queries">Link to lesson</a><a href="#quickselect">Next · Quickselect and partitioning ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="quickselect" data-dsa-level="advanced">
+      <summary><span class="dsa-lesson-label"><strong>Quickselect and partitioning</strong><span>Use a pivot to find one ranked item without sorting everything.</span></span><span class="dsa-level dsa-advanced">Advanced</span></summary>
+      <div class="dsa-lesson-body"><p>Partitioning rearranges a range around a pivot. A three-way partition puts smaller values first, then values equal to the pivot, then larger values. You can tell which of these parts contains a target rank just by counting their sizes.</p><p>Quickselect continues into the one part that contains the rank, discarding the other parts. A randomly chosen pivot gives linear expected work, but consistently unbalanced partitions can take quadratic time. When the array cannot be modified or predictable bounds matter, a heap may be a better fit.</p>
+        <h4>When to use it</h4><ul><li>Find a median, percentile, or kth smallest value.</li><li>Select part of the input when a fully sorted result is unnecessary.</li></ul>
+        <figure class="dsa-visual"><figcaption>Find the third smallest value</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>values = [9, 1, 5, 2, 5, 7], rank = 3 (one-based), pivot = 5</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Partition around 5</strong><p>Smaller: [1, 2]. Equal: [5, 5]. Larger: [9, 7]. The inner order of a part does not matter.</p></li><li data-dsa-step><strong>Read the occupied ranks</strong><p>Smaller values occupy ranks 1–2. Equal values occupy ranks 3–4.</p></li><li data-dsa-step><strong>Return the pivot</strong><p>Rank 3 lands in the equal part, so no further partition is needed.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> The third smallest value is 5. Repeated values count as separate positions.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>Expected O(n), worst-case O(n²)</dd></div><div><dt>Extra space</dt><dd>O(1)</dd></div></dl>
+        <p>For an iterative, in-place implementation with a random pivot and constant-sized partition variables. The pictured groups are visual aids.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> Convert ranks carefully. With one-based ranks, subtract both the smaller and equal group sizes when continuing into the larger group.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/kth-largest-element-in-an-array/" target="_blank" rel="noopener noreferrer">Kth Largest Element in an Array <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li><li><a href="https://leetcode.com/problems/k-closest-points-to-origin/" target="_blank" rel="noopener noreferrer">K Closest Points to Origin <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-medium">Medium</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#quickselect">Link to lesson</a><a href="#kmp">Next · String matching with KMP ↓</a></div>
+      </div></details>
+<details class="dsa-lesson" id="kmp" data-dsa-level="advanced">
+      <summary><span class="dsa-lesson-label"><strong>String matching with KMP</strong><span>Reuse a partial match after a mismatch instead of searching the same text again.</span></span><span class="dsa-level dsa-advanced">Advanced</span></summary>
+      <div class="dsa-lesson-body"><p>KMP (Knuth–Morris–Pratt) searches for a pattern inside a longer string. It first builds a table for the pattern. Each entry stores the length of its longest proper prefix that is also a suffix of the pattern up to that position. Proper means shorter than that whole part.</p><p>When a comparison fails after matching j characters, the table tells you how many of those characters still form a useful beginning. Drop j to the saved length and compare the same text character again. This avoids moving the text index backward.</p>
+        <h4>When to use it</h4><ul><li>Find a pattern that has repeated beginnings and endings.</li><li>Need a worst-case linear search without relying on a rolling hash.</li></ul>
+        <figure class="dsa-visual"><figcaption>Keep a usable prefix after a mismatch</figcaption>
+      <p class="dsa-input"><strong>Input</strong> <code>text = ABABABAC, pattern = ABABAC. Prefix lengths = [0, 0, 1, 2, 3, 0].</code></p>
+      <ol class="dsa-trace"><li data-dsa-step><strong>Match ABABA</strong><p>Five characters match. The text next has B, while the pattern expects C.</p></li><li data-dsa-step><strong>Fall back to length 3</strong><p>The matched text ends with ABA, also the first three characters of the pattern. Keep those three without rewinding the text.</p></li><li data-dsa-step><strong>Continue from the same B</strong><p>That B and the following A and C extend the kept prefix into a full match.</p></li></ol>
+      <div class="dsa-trace-controls" hidden>
+        <button type="button" class="button secondary" data-dsa-prev>Previous step</button>
+        <span role="status" data-dsa-position></span>
+        <button type="button" class="button secondary" data-dsa-next>Next step</button>
+      </div>
+      <p class="dsa-result"><strong>Result</strong> The pattern begins at index 2, using zero-based indexing.</p></figure>
+        <dl class="dsa-complexity"><div><dt>Time</dt><dd>O(n + m)</dd></div><div><dt>Extra space</dt><dd>O(m)</dd></div></dl>
+        <p>For a text length n and pattern length m, including building the prefix table.</p>
+        <p class="dsa-pitfall"><strong>Common mistake</strong> After a mismatch with j &gt; 0, use the table entry at j − 1 and keep the text index. If j is zero, move forward in the text.</p>
+        <h4>Practise on LeetCode</h4><ul class="dsa-practice"><li><a href="https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/" target="_blank" rel="noopener noreferrer">Find the Index of the First Occurrence in a String <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li><li><a href="https://leetcode.com/problems/repeated-substring-pattern/" target="_blank" rel="noopener noreferrer">Repeated Substring Pattern <span aria-hidden="true">↗</span></a><span class="dsa-level dsa-easy">Easy</span></li></ul>
+        <div class="dsa-lesson-links"><a href="#kmp">Link to lesson</a><a href="interview-prep.html">Continue to Interview Prep ↗</a></div>
+      </div></details></section>
+    </div></main>
+<footer class="footer"><div class="container"><div class="footer-top"><a href="index.html" class="footer-name">Kuldeep Yadav<span>.</span></a><p>Good engineering starts with understanding.</p><a href="contact.html" class="text-link">Get in touch <span aria-hidden="true">↗</span></a></div><div class="footer-bottom"><span>© 2026 Kuldeep Yadav · Pune, India</span><div><a href="resume.html">Resume</a><a href="https://www.linkedin.com/in/kuldeep-yadav-8aa972233/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/yadavkuldeep1017" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><span>Updated November 2026</span></div></div></footer>
+<dialog id="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Find something</h2><button class="icon-button close-search" aria-label="Close search">×</button></div><label class="sr-only" for="global-search">Search work, technologies, and pages</label><input type="search" id="global-search" placeholder="Try Spring Boot, banking, or education…" autocomplete="off"><p class="search-hint">Search work, technologies, and pages. Press Esc to close.</p><div id="search-results"></div></dialog><div class="toast" role="status" aria-live="polite"></div>
+<noscript><p class="container">Enable JavaScript to explore the portfolio. You can also <a href="assets/Kuldeep-Yadav-Resume.pdf?v=20261025-links">read the updated resume</a> or <a href="mailto:yadavkuldeep1017@gmail.com">send an email</a>.</p></noscript>
+</body></html>
