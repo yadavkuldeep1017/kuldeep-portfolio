@@ -5,11 +5,12 @@
   const query = document.getElementById('dsa-query');
   const level = document.getElementById('dsa-level');
   const count = document.getElementById('dsa-results');
+  const itemName = document.body.dataset.page === 'dsa-solutions' ? 'problems' : 'lessons';
   const stages = [...document.querySelectorAll('.dsa-stage')].map(stage => ({
     node: stage,
     items: [...stage.querySelectorAll('.dsa-lesson')].map(lesson => ({
       node: lesson,
-      text: lesson.textContent.toLowerCase()
+      text: (lesson.matches('.dsa-problem') ? lesson.querySelector('summary').textContent : lesson.textContent).toLowerCase()
     }))
   }));
   const total = stages.reduce((sum, stage) => sum + stage.items.length, 0);
@@ -30,7 +31,7 @@
       }
       stage.node.hidden = !visible;
     }
-    count.textContent = found ? `${found} of ${total} lessons` : 'No lessons match. Try a different search or clear the filters.';
+    count.textContent = found ? `${found} of ${total} ${itemName}` : `No ${itemName} match. Try a different search or clear the filters.`;
   }
 
   function reset() {
@@ -89,6 +90,23 @@
     query.focus();
   });
   document.querySelectorAll('.dsa-visual').forEach(bindTrace);
+  if (navigator.clipboard?.writeText) {
+    document.querySelectorAll('[data-dsa-copy]').forEach(button => {
+      const approach = button.closest('.dsa-approach');
+      const code = approach.querySelector('pre code');
+      const status = approach.querySelector('.dsa-copy-status');
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        status.textContent = '';
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          status.textContent = 'Copied.';
+        } catch {
+          status.textContent = 'Select and copy the code below.';
+        }
+      });
+    });
+  }
   document.querySelectorAll('.learning-intro a[href^="#"], .learning-content a[href^="#"]').forEach(link => {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;

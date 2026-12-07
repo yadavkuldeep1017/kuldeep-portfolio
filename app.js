@@ -201,7 +201,7 @@ function bindOBRHGuide() {
 async function init() {
   const page=document.body.dataset.page;
   if(page==='project'&&new URLSearchParams(location.search).get('id')==='obrh-orchestration'){location.replace('obrh.html');return;}
-  const isStatic = ['obrh', 'interview-prep', 'learning', 'dsa'].includes(page);
+  const isStatic = ['obrh', 'interview-prep', 'learning', 'dsa', 'dsa-solutions'].includes(page);
   const responses=(isStatic||location.protocol==='file:')&&window.PORTFOLIO_DATA ? [window.PORTFOLIO_DATA.profile,window.PORTFOLIO_DATA.career,window.PORTFOLIO_DATA.technologies] : await Promise.all(['profile.json','career.json','technologies.json'].map(f=>fetch(`${f}?v=6`).then(r=>{if(!r.ok)throw new Error('Content unavailable');return r.json();})));
   [profile,career,technologies]=responses;
   if (isStatic) {
