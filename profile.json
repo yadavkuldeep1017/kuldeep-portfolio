@@ -1,23 +1,401 @@
 {
   "name": "Kuldeep Yadav",
-  "headline": "Software Developer II · Java Backend Development",
-  "currentRole": "Staff Consultant",
-  "company": "Oracle Financial Services Software",
+  "headline": "Java Backend Developer | Spring Boot and Microservices",
+  "currentRole": "Staff Consultant - Java Backend Development",
+  "company": "Oracle Financial Services Software (OFSS)",
   "location": "Pune, India",
   "email": "yadavkuldeep1017@gmail.com",
   "phone": "+91 8329213654",
   "phoneLink": "+918329213654",
   "experience": "3+",
-  "updated": "October 2026",
+  "updated": "December 2026",
   "summary": "Backend Software Engineer with 3+ years of experience building Java and Spring Boot microservices and banking integrations at Oracle Financial Services Software. My work spans API orchestration, service integration, performance, observability, and delivery.",
   "links": [
-    {"label":"LinkedIn","url":"https://www.linkedin.com/in/kuldeep-yadav-8aa972233/","detail":"Career & professional connections"},
-    {"label":"GitHub","url":"https://github.com/yadavkuldeep1017","detail":"Code & personal projects"},
-    {"label":"LeetCode","url":"https://leetcode.com/u/yadavkuldeep1017/","detail":"Problem solving & algorithms"}
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/kuldeep-yadav-8aa972233/",
+      "detail": "Career & professional connections"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/yadavkuldeep1017",
+      "detail": "Code & personal projects"
+    },
+    {
+      "label": "LeetCode",
+      "url": "https://leetcode.com/u/yadavkuldeep1017/",
+      "detail": "Problem solving & algorithms"
+    }
   ],
   "expertiseHighlights": [
-    {"title":"Java backend development","detail":"I build backend services and microservices using Java, Spring Boot, and REST APIs.","icon":"server","url":"technologies.html?category=Backend"},
-    {"title":"Banking API integration","detail":"I connect banking services using Apache Camel, Conductor workflows, and Spring Cloud Gateway.","icon":"layers","url":"project.html?id=obrh-orchestration"},
-    {"title":"Performance & production delivery","detail":"I improve API performance, monitor services, and deploy applications using Docker and Kubernetes.","icon":"chart","url":"experience.html"}
-  ]
+    {
+      "title": "Java backend development",
+      "detail": "I build backend services and microservices using Java, Spring Boot, and REST APIs.",
+      "icon": "server",
+      "url": "technologies.html?category=Backend"
+    },
+    {
+      "title": "Banking API integration",
+      "detail": "I connect banking services using Apache Camel, Conductor workflows, and Spring Cloud Gateway.",
+      "icon": "layers",
+      "url": "project.html?id=obrh-orchestration"
+    },
+    {
+      "title": "Performance & production delivery",
+      "detail": "I improve API performance, monitor services, and deploy applications using Docker and Kubernetes.",
+      "icon": "chart",
+      "url": "experience.html"
+    }
+  ],
+  "portfolioSettings": {
+    "focus": "Java backend & banking integration",
+    "currentRoleId": "oracle-staff-consultant",
+    "resumeUpdated": "December 13, 2026",
+    "aboutIntro": "My background also includes application security, tournament scheduling, and a railway reservation project.",
+    "homeSkills": [
+      "Java",
+      "Spring Boot",
+      "Microservices",
+      "Banking integration"
+    ],
+    "aboutSkills": [
+      {
+        "name": "Java",
+        "topic": "java",
+        "documented": true,
+        "group": "Backend engineering"
+      },
+      {
+        "name": "Spring",
+        "topic": "spring",
+        "documented": true,
+        "group": "Backend engineering"
+      },
+      {
+        "name": "Spring Boot",
+        "topic": "spring-boot",
+        "documented": true,
+        "group": "Backend engineering"
+      },
+      {
+        "name": "Microservices",
+        "topic": "microservices",
+        "documented": true,
+        "group": "Backend engineering"
+      },
+      {
+        "name": "REST APIs",
+        "topic": "rest",
+        "documented": true,
+        "group": "Backend engineering"
+      },
+      {
+        "name": "SOAP APIs",
+        "topic": "soap",
+        "documented": true,
+        "group": "Backend engineering"
+      },
+      {
+        "name": "Spring Security",
+        "topic": "spring-security",
+        "documented": false,
+        "group": "Backend engineering"
+      },
+      {
+        "name": "Hibernate",
+        "topic": "hibernate",
+        "documented": false,
+        "group": "Backend engineering"
+      },
+      {
+        "name": "Apache Camel",
+        "topic": "apache-camel",
+        "documented": true,
+        "group": "Integration & workflows"
+      },
+      {
+        "name": "Conductor",
+        "topic": "conductor",
+        "documented": true,
+        "group": "Integration & workflows"
+      },
+      {
+        "name": "Spring Cloud Gateway",
+        "topic": "spring-cloud-gateway",
+        "documented": true,
+        "group": "Integration & workflows"
+      },
+      {
+        "name": "MCP",
+        "topic": "mcp",
+        "documented": true,
+        "group": "Integration & workflows"
+      },
+      {
+        "name": "Apache Kafka",
+        "topic": "apache-kafka",
+        "documented": false,
+        "group": "Integration & workflows"
+      },
+      {
+        "name": "MySQL",
+        "topic": "mysql",
+        "documented": true,
+        "group": "Data & processing"
+      },
+      {
+        "name": "SQL Server",
+        "topic": "sql-server",
+        "documented": true,
+        "group": "Data & processing"
+      },
+      {
+        "name": "Caching & query optimization",
+        "topic": "performance-engineering",
+        "documented": true,
+        "group": "Data & processing"
+      },
+      {
+        "name": "Batch processing",
+        "topic": "batch-processing",
+        "documented": true,
+        "group": "Data & processing"
+      },
+      {
+        "name": "Oracle Database",
+        "topic": "oracle-database",
+        "documented": false,
+        "group": "Data & processing"
+      },
+      {
+        "name": "MongoDB",
+        "topic": "mongodb",
+        "documented": false,
+        "group": "Data & processing"
+      },
+      {
+        "name": "Docker",
+        "topic": "docker",
+        "documented": true,
+        "group": "Cloud & delivery"
+      },
+      {
+        "name": "Kubernetes",
+        "topic": "kubernetes",
+        "documented": true,
+        "group": "Cloud & delivery"
+      },
+      {
+        "name": "OLCNE",
+        "topic": "olcne",
+        "documented": true,
+        "group": "Cloud & delivery"
+      },
+      {
+        "name": "CI/CD",
+        "topic": "ci-cd",
+        "documented": true,
+        "group": "Cloud & delivery"
+      },
+      {
+        "name": "Git",
+        "topic": "git",
+        "documented": true,
+        "group": "Cloud & delivery"
+      },
+      {
+        "name": "AWS",
+        "topic": "aws",
+        "documented": false,
+        "group": "Cloud & delivery"
+      },
+      {
+        "name": "Jenkins",
+        "topic": "jenkins",
+        "documented": false,
+        "group": "Cloud & delivery"
+      },
+      {
+        "name": "Argo CD",
+        "topic": "argo-cd",
+        "documented": false,
+        "group": "Cloud & delivery"
+      },
+      {
+        "name": "Helm",
+        "topic": "helm",
+        "documented": false,
+        "group": "Cloud & delivery"
+      },
+      {
+        "name": "Linux",
+        "topic": "linux",
+        "documented": false,
+        "group": "Cloud & delivery"
+      },
+      {
+        "name": "ELK Stack",
+        "topic": "elk-stack",
+        "documented": true,
+        "group": "Observability & testing"
+      },
+      {
+        "name": "Prometheus",
+        "topic": "prometheus",
+        "documented": false,
+        "group": "Observability & testing"
+      },
+      {
+        "name": "Grafana",
+        "topic": "grafana",
+        "documented": false,
+        "group": "Observability & testing"
+      },
+      {
+        "name": "OpenTelemetry",
+        "topic": "opentelemetry",
+        "documented": false,
+        "group": "Observability & testing"
+      },
+      {
+        "name": "Postman",
+        "topic": "postman",
+        "documented": false,
+        "group": "Observability & testing"
+      },
+      {
+        "name": "JMeter",
+        "topic": "jmeter",
+        "documented": false,
+        "group": "Observability & testing"
+      },
+      {
+        "name": "JavaScript",
+        "topic": "javascript",
+        "documented": true,
+        "group": "Languages & methods"
+      },
+      {
+        "name": "C#",
+        "topic": "csharp",
+        "documented": true,
+        "group": "Languages & methods"
+      },
+      {
+        "name": "ASP.NET",
+        "topic": "aspnet",
+        "documented": true,
+        "group": "Languages & methods"
+      },
+      {
+        "name": "OWASP",
+        "topic": "owasp",
+        "documented": true,
+        "group": "Languages & methods"
+      },
+      {
+        "name": "Data structures & algorithms",
+        "topic": "dsa",
+        "documented": true,
+        "group": "Languages & methods"
+      },
+      {
+        "name": "Agile practices",
+        "topic": "agile",
+        "documented": true,
+        "group": "Languages & methods"
+      },
+      {
+        "name": "Python",
+        "topic": "python",
+        "documented": false,
+        "group": "Languages & methods"
+      },
+      {
+        "name": "Shell scripting",
+        "topic": "shell-scripting",
+        "documented": false,
+        "group": "Languages & methods"
+      }
+    ],
+    "featuredProjects": [
+      "obrh-orchestration",
+      "api-performance",
+      "cricfreaks"
+    ],
+    "strengths": [
+      {
+        "title": "Connecting backend services",
+        "text": "My Java and Spring Boot work includes banking API orchestration, Camel routes, Conductor workflows, and gateway routing.",
+        "links": [
+          [
+            "obrh-orchestration",
+            "Banking integration work"
+          ]
+        ]
+      },
+      {
+        "title": "Improving slow paths",
+        "text": "Caching and query optimization are part of my backend work. ELK monitoring connects those services to production diagnosis.",
+        "links": [
+          [
+            "api-performance",
+            "Performance work"
+          ],
+          [
+            "observability-delivery",
+            "Monitoring & delivery"
+          ]
+        ]
+      },
+      {
+        "title": "Connecting code and delivery",
+        "text": "I have containerized applications with Docker, deployed on Kubernetes, and mentored junior engineers on Git, Agile practices, and CI/CD.",
+        "links": [
+          [
+            "observability-delivery",
+            "Delivery contributions"
+          ]
+        ]
+      },
+      {
+        "title": "A foundation in application security",
+        "text": "My cybersecurity internship included OWASP-based audits of enterprise applications, alongside the backend engineering work that followed.",
+        "links": [
+          [
+            "application-security-audits",
+            "Security internship"
+          ]
+        ]
+      }
+    ],
+    "growth": [
+      {
+        "title": "Making design tradeoffs explicit",
+        "context": "The system design guide gives me a structured way to connect backend implementation with capacity, consistency, and failure decisions.",
+        "action": "Design a fictional booking service. Estimate peak traffic and storage, compare two designs, then test a cache outage or slow dependency.",
+        "href": "system-design.html",
+        "label": "System design practice",
+        "topic": ""
+      },
+      {
+        "title": "AI systems beyond a proof of concept",
+        "context": "My documented MCP work is a proof of concept. Retrieval quality, tool permissions, and evaluation are useful next areas for deeper practice.",
+        "action": "Build a small learning assistant with a fixed tool allowlist. Evaluate it on 20 test questions and record errors, source quality, and operating cost.",
+        "topic": "llm-evaluation",
+        "label": "AI evaluation notes",
+        "href": ""
+      },
+      {
+        "title": "Reproducible performance evidence",
+        "context": "My resume reports API and debugging improvements. A public practice benchmark can show the workload, method, and limits behind a result.",
+        "action": "Benchmark a fictional API at three load levels. Record p50, p95, and p99 response times, errors, and the bottleneck at each level.",
+        "topic": "jmeter",
+        "label": "Load-testing notes",
+        "href": ""
+      }
+    ],
+    "resumeVersion": "90abd7927c4f",
+    "photoVersion": "896f18844005"
+  }
 }

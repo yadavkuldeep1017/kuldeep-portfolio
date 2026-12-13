@@ -34,6 +34,13 @@
   .pill { background: #12241e80; border-color: #335443; color: #bdd8c8; }
   .dot { background: var(--lime); box-shadow: 0 0 10px #a8f0cb35; }
   .hero h1 em, .page-intro h1 em, .cta h2 em { color: var(--lime); }
+  .hero h1 .headline-specialties, .page-intro h1 .headline-specialties {
+    display: block;
+    margin-top: .35em;
+    font-size: .55em;
+    line-height: 1.2;
+    letter-spacing: -.025em;
+  }
   .hero-copy { color: #a9b9c5; }
   .hero-stack { color: #a5b8c6; }
   .hero-stack i { background: #597263; }
