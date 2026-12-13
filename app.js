@@ -19,7 +19,7 @@ const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 let profile, career, technologies;
 // Portfolio Updater content bindings
 const portfolioSettings = () => profile?.portfolioSettings || {};
-const resumeAsset = () => 'assets/Kuldeep-Yadav-Resume.pdf?v=' + encodeURIComponent(portfolioSettings().resumeVersion || '20261025-links');
+const resumeAsset = (settings = portfolioSettings()) => 'assets/Kuldeep-Yadav-Resume.pdf?v=' + encodeURIComponent(settings?.resumeVersion || Date.now());
 const portraitAsset = () => 'assets/kuldeep-yadav.jpg' + (portfolioSettings().photoVersion ? '?v=' + encodeURIComponent(portfolioSettings().photoVersion) : '');
 const currentExperience = () => {
   const id = portfolioSettings().currentRoleId;
@@ -248,6 +248,6 @@ $('.menu-button').addEventListener('click',()=>{const open=$('#navigation').clas
 init().catch(error=>{
   console.error(error);
   const fallback = profile || window.PORTFOLIO_DATA?.profile || {};
-  const resume = 'assets/Kuldeep-Yadav-Resume.pdf?v=' + encodeURIComponent(fallback.portfolioSettings?.resumeVersion || '20261025-links');
+  const resume = resumeAsset(fallback.portfolioSettings);
   $('#main').innerHTML=`<div class="container loading"><h1>Let’s reconnect.</h1><p>The portfolio content could not load. Refresh the page to try again.</p><div class="buttons"><a class="button" href="${esc(resume)}">Read my resume</a>${fallback.email ? `<a class="button secondary" href="mailto:${esc(fallback.email)}">Contact me</a>` : ''}</div></div>`;
 });
